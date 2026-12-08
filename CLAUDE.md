@@ -380,11 +380,11 @@ These rules are non-negotiable and must be preserved across all changes:
 
 4. **Timeline completeness.** The timeline MUST show ALL sound streams, even those marked unplayable by the solver. Unplayable/unassigned events should be rendered with a distinct visual style, never hidden.
 
-5. **MIDI pitch independence.** A sound's MIDI pitch (`originalMidiNote`) is metadata only — it must NEVER determine grid placement. `bottomLeftNote` must remain at the default (36/C1) and must not be auto-adjusted during MIDI import.
+5. **MIDI pitch independence.** A sound's MIDI pitch (`originalMidiNote`) is metadata only — it must NEVER determine grid placement on its own. The one exception is the explicit 'Place as in Drum Rack' action, which puts each unplaced Sound on the pad that plays its note in Push's 64-pad Drum Rack layout (`src/engine/surface/drumRackPads.ts`: four 4×4 blocks, not rows of eight). `bottomLeftNote` must remain at the default (36/C1) and must not be auto-adjusted, by MIDI import or by that action (a clip written off the C1 window is placed on a scrolled window without changing it).
 
 6. **Finger assignment sync.** Finger assignment changes in any panel (Sounds panel, Grid Editor, Pattern Composer) must propagate to all other panels. `voiceConstraints` is the single source of truth for per-sound finger preferences. Pad-level `fingerConstraints` in the layout are derived from voice constraints and kept in sync automatically. Any change to one must update the others.
 
-7. **No automatic grid layout.** Nothing is placed or fingered without a named user action. Import, Generate and analysis never place Sounds. 'Suggest a starting layout' and applying a candidate are explicit one-click actions, each one undo step; 'Place remaining N' produces a candidate.
+7. **No automatic grid layout.** Nothing is placed or fingered without a named user action. Import, Generate and analysis never place Sounds. 'Suggest a starting layout', 'Place as in Drum Rack' and applying a candidate are explicit one-click actions, each one undo step; 'Place remaining N' produces a candidate.
 
 8. **Composer BPM is project BPM.** The Pattern Composer must always use the project's tempo (`projectState.tempo`). There must be no separate BPM control in the composer.
 

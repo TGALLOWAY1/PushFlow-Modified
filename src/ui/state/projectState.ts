@@ -39,6 +39,7 @@ import {
 import { type GreedyLayoutStrategy } from '../../engine/optimization/greedyCandidatePipeline';
 import { checkPlanFreshness } from '../../engine/evaluation/executionPlanValidation';
 import { hashLayout } from '../../engine/mapping/mappingResolver';
+import { planDrumRackPlacement, type DrumRackPlacementPlan } from '../../engine/mapping/drumRackPlacement';
 import { padKey } from '../../types/padGrid';
 import { createDefaultPose0, getPose0PadsWithOffset } from '../../engine/prior/naturalHandPose';
 import { formatFingerConstraint, parseFingerConstraint } from '../../utils/fingerConstraints';
@@ -777,6 +778,8 @@ export type ProjectAction =
   | { type: 'MARK_ANALYSIS_STALE' }
   | { type: 'APPLY_GENERATION_TO_LAYOUT'; payload: { candidateId: string } }
   | { type: 'SUGGEST_STARTING_LAYOUT' }
+  /** Puts each unplaced Sound in scope on the pad its MIDI note plays in Push's 64-pad Drum Rack layout. */
+  | { type: 'PLACE_AS_IN_DRUM_RACK' }
 
   // Instrument config
   | { type: 'SET_INSTRUMENT_CONFIG'; payload: Partial<InstrumentConfig> }
@@ -871,6 +874,7 @@ const LAYOUT_EDIT_ACTIONS = new Set<ProjectAction['type']>([
   'TOGGLE_PLACEMENT_LOCK',
   'CREATE_WORKING_LAYOUT',
   'SUGGEST_STARTING_LAYOUT',
+  'PLACE_AS_IN_DRUM_RACK',
 ]);
 
 export function isLayoutEditAction(action: ProjectAction): boolean {
@@ -1279,6 +1283,16 @@ export function withRemainingPlaced(state: ProjectState, base: Layout): Layout {
   }
   if (placed === 0) return base;
   return { ...base, padToVoice, fingerConstraints: buildLayoutFingerConstraints(padToVoice, state.voiceConstraints) };
+}
+
+/**
+ * What "Place as in Drum Rack" would do to the layout being edited: each
+ * unplaced Sound in scope on the pad that plays its imported MIDI note. The
+ * reducer applies it and the workspace words its toast from it.
+ */
+export function drumRackPlacementFor(state: ProjectState): DrumRackPlacementPlan<SoundStream> {
+  const base = getDisplayedLayout(state) ?? state.activeLayout;
+  return planDrumRackPlacement(getActiveStreams(state), base.padToVoice, state.instrumentConfig.bottomLeftNote);
 }
 
 /**
@@ -2122,6 +2136,41 @@ function reduceProject(state: ProjectState, action: ProjectAction): ProjectState
       const working: Layout = filled === clone
         ? { ...clone, fingerConstraints: buildLayoutFingerConstraints(clone.padToVoice, state.voiceConstraints) }
         : filled;
+
+      return {
+        ...state,
+        workingLayout: working,
+        analysisStale: true,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+
+    case 'PLACE_AS_IN_DRUM_RACK': {
+      // The user's own starting point: the layout the MIDI clip was written
+      // on. Pitch chooses the pad here and nowhere else, and only because the
+      // user asked (invariants 5 and 7). Like Suggest, it writes a Working/Test
+      // Layout and leaves every placed Sound where it is.
+      const { placements } = drumRackPlacementFor(state);
+      if (placements.length === 0) return state;
+
+      const base = getDisplayedLayout(state) ?? state.activeLayout;
+      const padToVoice = { ...base.padToVoice };
+      for (const { padKey: key, sound } of placements) {
+        padToVoice[key] = {
+          id: sound.id,
+          name: sound.name,
+          sourceType: 'midi_track' as const,
+          sourceFile: '',
+          originalMidiNote: sound.originalMidiNote,
+          color: sound.color,
+        };
+      }
+      const working: Layout = {
+        ...cloneLayout(base, generateId(), base.name, 'working'),
+        provenance: 'drum-rack',
+        padToVoice,
+        fingerConstraints: buildLayoutFingerConstraints(padToVoice, state.voiceConstraints),
+      };
 
       return {
         ...state,

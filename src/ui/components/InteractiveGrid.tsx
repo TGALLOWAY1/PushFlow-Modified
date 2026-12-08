@@ -43,6 +43,7 @@ import { buildSoundStreamLookup } from '../analysis/soundStreamLookup';
 import { silentLabel, silentReason } from '../audio/audibility';
 import { padLabel, padLabelLines, sharedNamePrefix } from '../analysis/padLabels';
 import { midiNoteToName } from '../../utils/midiNotes';
+import { DRUM_RACK_BOTTOM_LEFT_NOTE, drumRackNoteAt } from '../../engine/surface/drumRackPads';
 import { formatPadPosition, spokenPadPosition } from '../../utils/padPosition';
 import { fingerLabel, handColor } from '../../utils/fingerNotation';
 import { COMPOSER_PRESET_DRAG_TYPE } from './composer/PresetCard';
@@ -159,10 +160,10 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
   const layout = layoutOverride ?? getDisplayedLayout(state);
   // Drum-rack note for a pad is a function of its GRID POSITION, never the sound
   // that happens to sit on it (Product Invariant #5: MIDI pitch is metadata only).
-  // bottom-left pad (row 0, col 0) = bottomLeftNote (default 36/C1); each step
-  // right is +1, each row up is +8 — the 8×8 window into the 128-cell drum rack.
-  const bottomLeftNote = state.instrumentConfig?.bottomLeftNote ?? 36;
-  const padDrumRackNote = (row: number, col: number) => bottomLeftNote + row * 8 + col;
+  // bottom-left pad (row 0, col 0) = bottomLeftNote (default 36/C1), and the
+  // notes run in Push's four 4×4 blocks (drumRackPads.ts), not in rows of eight.
+  const bottomLeftNote = state.instrumentConfig?.bottomLeftNote ?? DRUM_RACK_BOTTOM_LEFT_NOTE;
+  const padDrumRackNote = (row: number, col: number) => drumRackNoteAt(row, col, bottomLeftNote);
   const [dragOverPad, setDragOverPad] = useState<string | null>(null);
   const [dragSourcePad, setDragSourcePad] = useState<string | null>(null);
   // The drag in progress (a Sound from a list, or a pad), for the hint and the ghost (T46).

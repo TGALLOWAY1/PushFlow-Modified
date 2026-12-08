@@ -92,9 +92,11 @@ PushFlow uses a three-tier layout lifecycle:
 
 ### Getting Started
 After importing MIDI the grid is empty — PushFlow never places sounds for you.
-Drag them onto pads, or use **Suggest a starting layout** for an explicit,
-one-click starting point in a natural two-hand position, then refine it by hand
-or with Generate.
+Drag them onto pads, or take one of the two explicit, one-click starting points
+above the grid: **Place as in Drum Rack** puts each Sound on the pad that plays
+its MIDI note in Push's 64-pad Drum Rack layout (the layout your clip was
+written on), and **Suggest a starting layout** puts them in a natural two-hand
+position. Then refine it by hand or with Generate.
 
 ---
 
