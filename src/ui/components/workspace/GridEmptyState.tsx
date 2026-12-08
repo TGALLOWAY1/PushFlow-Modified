@@ -4,14 +4,15 @@
  * With no Sounds, a card in the grid's centre offers the two ways in, Import
  * MIDI or build a pattern in the Composer, and takes .mid files dropped on
  * it. With Sounds but nothing placed, a line in the state bar above the grid
- * says how to place them and offers "Suggest a starting layout"; it stays off
- * the pads, so Sounds and presets can be dropped anywhere. While a Sound is
+ * says how to place them and offers the two one-click starting points, "Place
+ * as in Drum Rack" (each Sound on the pad its MIDI note plays on Push) and
+ * "Suggest a starting layout"; it stays off the pads, so Sounds and presets can be dropped anywhere. While a Sound is
  * armed (click-to-place, T62) the state bar names it instead. Nothing is placed
  * without a click (invariant 7).
  */
 
 import { useRef, useState } from 'react';
-import { Music, Upload, Wand2, X } from 'lucide-react';
+import { Grid2x2, Music, Upload, Wand2, X } from 'lucide-react';
 
 const isMidiFile = (file: File) => /\.(mid|midi)$/i.test(file.name);
 const carriesFiles = (e: React.DragEvent) => Array.from(e.dataTransfer.types).includes('Files');
@@ -79,7 +80,7 @@ export function GridStartCard({ onImportFiles, onBuildPattern, onRejectedFiles }
           </button>
         </div>
         <p className="text-pf-xs text-[var(--text-tertiary)]">
-          Then click a Sound and a pad (or drag it there), or let PushFlow suggest a starting layout. Analysis updates as you place them.
+          Then place them as they sit in your Drum Rack, click a Sound and a pad (or drag it there), or let PushFlow suggest a starting layout. Analysis updates as you place them.
         </p>
         <input
           ref={inputRef}
@@ -97,13 +98,35 @@ export function GridStartCard({ onImportFiles, onBuildPattern, onRejectedFiles }
   );
 }
 
-/** For the state bar while Sounds exist but none is on the grid. */
-export function NothingPlacedHint({ soundCount, onSuggest }: { soundCount: number; onSuggest: () => void }) {
+/**
+ * For the state bar while Sounds exist but none is on the grid: the two
+ * one-click starting points. "Place as in Drum Rack" is offered while at
+ * least one Sound's imported note is on Push's 64 pads.
+ */
+export function NothingPlacedHint({ soundCount, drumRackCount, onPlaceAsInDrumRack, onSuggest }: {
+  soundCount: number;
+  /** Sounds "Place as in Drum Rack" would place. */
+  drumRackCount: number;
+  onPlaceAsInDrumRack: () => void;
+  onSuggest: () => void;
+}) {
   return (
     <span data-testid="grid-place-hint" className="flex items-center gap-2 min-w-0">
       <span className="text-pf-xs text-[var(--text-secondary)] truncate">
         Place your {soundCount === 1 ? 'Sound' : `${soundCount} Sounds`}: click one, then a pad (or drag it), or
       </span>
+      {drumRackCount > 0 && (
+        <button
+          type="button"
+          data-testid="place-as-in-drum-rack"
+          className="pf-btn pf-btn-subtle text-pf-xs px-2 py-0.5 flex-shrink-0"
+          onClick={onPlaceAsInDrumRack}
+          title={`Puts ${drumRackCount === soundCount ? 'each Sound' : `${drumRackCount} of your ${soundCount} Sounds`} on the pad that plays its MIDI note in Push's 64-pad Drum Rack layout, as a Working/Test Layout you can edit, discard, or promote`}
+        >
+          <Grid2x2 size={12} aria-hidden="true" />
+          Place as in Drum Rack
+        </button>
+      )}
       <button
         type="button"
         className="pf-btn pf-btn-subtle text-pf-xs px-2 py-0.5 flex-shrink-0"

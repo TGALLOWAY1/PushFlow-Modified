@@ -36,6 +36,7 @@ export type LayoutRole = 'active' | 'working' | 'variant';
  *
  * - 'manual': a Working/Test Layout started by a manual edit of the Active Layout;
  * - 'suggested': "Suggest a starting layout";
+ * - 'drum-rack': "Place as in Drum Rack" (each Sound on the pad its MIDI note plays);
  * - `candidate:<strategy>`: a Candidate Solution applied, promoted or kept
  *   (the strategy is its metadata.strategy);
  * - `variant:<id>`: loaded or promoted from that Saved Layout Variant;
@@ -49,6 +50,7 @@ export type LayoutRole = 'active' | 'working' | 'variant';
 export type LayoutProvenance =
   | 'manual'
   | 'suggested'
+  | 'drum-rack'
   | `candidate:${string}`
   | `variant:${string}`
   | 'recovered'

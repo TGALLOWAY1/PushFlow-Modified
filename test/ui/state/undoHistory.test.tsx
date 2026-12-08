@@ -155,6 +155,18 @@ describe('one undo step per user intent', () => {
     expect(result.current.project.redoLabel).toBe('Suggest layout');
   });
 
+  it('Place as in Drum Rack is one undo step', async () => {
+    const initial = await importTestMidi1();
+    const { result } = renderProject(initial);
+    act(() => result.current.project.dispatch({ type: 'PLACE_AS_IN_DRUM_RACK' }));
+    expect(pads(result)).toHaveLength(initial.soundStreams.length);
+    expect(result.current.project.undoLabel).toBe('Place as in Drum Rack');
+    act(() => result.current.project.undo());
+    expect(pads(result)).toEqual([]);
+    expect(result.current.project.canUndo).toBe(false);
+    expect(result.current.project.redoLabel).toBe('Place as in Drum Rack');
+  });
+
   it('transact makes a compound gesture one named step', async () => {
     const initial = await importTestMidi1();
     const { result } = renderProject(initial);

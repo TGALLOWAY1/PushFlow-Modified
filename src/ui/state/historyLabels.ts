@@ -38,6 +38,7 @@ const ACTION_LABELS: Partial<Record<ProjectAction['type'], string>> = {
   DELETE_RECOVERED_DRAFT: 'Delete recovered draft',
   APPLY_GENERATION_TO_LAYOUT: 'Use candidate',
   SUGGEST_STARTING_LAYOUT: 'Suggest layout',
+  PLACE_AS_IN_DRUM_RACK: 'Place as in Drum Rack',
   SET_INSTRUMENT_CONFIG: 'Instrument settings',
   IMPORT_LANES: 'Import',
   UPSERT_LANE_SOURCE: 'Replace source file',

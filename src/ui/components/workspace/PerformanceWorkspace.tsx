@@ -29,7 +29,8 @@ import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import { exportProjectToFile } from '../../persistence/projectStorage';
 import { useToast } from '../shared/Toast';
 import { useViewSettings } from '../../state/viewSettings';
-import { getActiveTrace, getDisplayedCandidate, hasTraceOnScreen, isPadLocked, resolveInspectedLayout, type SoundStream } from '../../state/projectState';
+import { drumRackPlacementFor, getActiveTrace, getDisplayedCandidate, hasTraceOnScreen, isPadLocked, resolveInspectedLayout, type SoundStream } from '../../state/projectState';
+import { drumRackPlacementSummary } from '../../../engine/mapping/drumRackPlacement';
 import { liveCompareIds, canCompare } from '../../state/compareSet';
 import { resolvePresetDrop, soundForPresetLane, FOREIGN_PRESET_MESSAGE } from '../../state/presetDrop';
 
@@ -636,6 +637,16 @@ export function PerformanceWorkspace() {
   const { importFiles } = useLaneImport();
   const displayedPadCount = Object.keys((state.workingLayout ?? state.activeLayout).padToVoice).length;
   const nothingPlaced = state.soundStreams.length > 0 && displayedPadCount === 0 && !currentLayoutOverride;
+  // "Place as in Drum Rack": what it would place, and a toast that says what it did
+  // and which Sounds it had to leave (a note off the 64 pads, or two Sounds on one note).
+  const drumRackPlan = useMemo(
+    () => drumRackPlacementFor(state),
+    [state.soundStreams, state.workingLayout, state.activeLayout, state.instrumentConfig.bottomLeftNote],
+  );
+  const handlePlaceAsInDrumRack = useCallback(() => {
+    dispatch({ type: 'PLACE_AS_IN_DRUM_RACK' });
+    toast.show({ message: drumRackPlacementSummary(drumRackPlan) });
+  }, [dispatch, toast, drumRackPlan]);
   // The Sound armed for click-to-place (T62), and whether a click would move it.
   const armedStream = state.armedStreamId ? state.soundStreams.find(s => s.id === state.armedStreamId) ?? null : null;
   const armedStreamPlaced = !!armedStream
@@ -844,7 +855,14 @@ export function PerformanceWorkspace() {
                       />
                     )
                     : nothingPlaced
-                    ? <NothingPlacedHint soundCount={state.soundStreams.length} onSuggest={() => dispatch({ type: 'SUGGEST_STARTING_LAYOUT' })} />
+                    ? (
+                      <NothingPlacedHint
+                        soundCount={state.soundStreams.length}
+                        drumRackCount={drumRackPlan.placements.length}
+                        onPlaceAsInDrumRack={handlePlaceAsInDrumRack}
+                        onSuggest={() => dispatch({ type: 'SUGGEST_STARTING_LAYOUT' })}
+                      />
+                    )
                     : undefined}
                 />
               )}

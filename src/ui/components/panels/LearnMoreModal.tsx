@@ -74,7 +74,7 @@ const OPTIMIZER_METHODS = [
 // Analysis is automatic and Generate only proposes (T44): the flow says so.
 const WORKFLOW_STEPS = [
   { step: '1', title: 'Import', description: 'Import a MIDI file (the Library starts a project from one) or build a pattern in the Composer' },
-  { step: '2', title: 'Place', description: 'Click a Sound, then a pad (or drag it), or Suggest a starting layout' },
+  { step: '2', title: 'Place', description: 'Click a Sound, then a pad (or drag it), or start from Place as in Drum Rack (each Sound on the pad its MIDI note plays on Push) or Suggest a starting layout' },
   { step: '3', title: 'Analyze', description: 'Analysis updates automatically as you place Sounds: costs and difficulty per event' },
   { step: '4', title: 'Generate', description: 'Generate proposes alternative layouts and shows candidate A read-only; your draft stays as it is' },
   { step: '5', title: 'Inspect and compare', description: 'Inspect any layout on the grid without changing your draft, or Compare two side by side, scored the same way as everywhere else. Use as my draft to edit one' },
@@ -811,7 +811,7 @@ export const HARD_CONSTRAINTS = [
       {
         name: 'Sound Identity',
         key: 'identity',
-        description: 'Every event is matched to a pad by its Sound, never by MIDI pitch. A Sound with no pad is unmapped even when another Sound shares its pitch, so an unplaced Sound never borrows another Sound\u2019s pad or fingering, and its notes are left out of the analysis until you place it (the layout reads Unfinished). Imported pitch is kept only as provenance.',
+        description: 'Every event is matched to a pad by its Sound, never by MIDI pitch. A Sound with no pad is unmapped even when another Sound shares its pitch, so an unplaced Sound never borrows another Sound\u2019s pad or fingering, and its notes are left out of the analysis until you place it (the layout reads Unfinished). Imported pitch is kept only as provenance: it chooses a pad only when you click Place as in Drum Rack.',
       },
       {
         // Generate proposes; it never takes a placed Sound off the grid (T15).
