@@ -1,8 +1,8 @@
 .pf-show {
-  --surface: #1b1c23;
-  --line: #2d2e37;
-  --quiet: #acafbe;
-  --accent: #cfbaff;
+  --surface: var(--bg-panel);
+  --line: var(--border-subtle);
+  --quiet: var(--text-tertiary);
+  --accent: var(--accent-primary-soft);
   min-height: 100dvh;
   background: var(--bg);
   font-size: 13px;
@@ -76,7 +76,7 @@
   background: #383a46;
 }
 .pf-show .pf-btn[aria-pressed='true'] {
-  background: #4d3875;
+  background: var(--selected-fill);
   border-color: #9972d8;
   color: white;
 }
@@ -87,7 +87,7 @@
   padding-inline: 16px;
 }
 .pf-show .pf-primary:hover:not(:disabled) {
-  background: #ffed8c;
+  background: var(--gold-hover);
 }
 .pf-show .pf-link {
   color: var(--accent);
@@ -403,11 +403,8 @@
 .pf-pad {
   aspect-ratio: 1;
   border-radius: 1.2cqw;
-  box-shadow:
-    inset 0 1px 0 #ffffff10,
-    inset 0 -2px 0 #0f102033,
-    0 1px 3px #0004;
-  background-image: linear-gradient(160deg, #ffffff09, transparent 80%);
+  box-shadow: var(--pad-depth);
+  background-image: var(--pad-sheen);
   color: #17161a;
   font-size: 2cqw;
   position: relative;

@@ -40,7 +40,7 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
     <div className="p-3 space-y-3">
       {/* Header */}
       <div className="flex items-center gap-2">
-        <span className="text-xs font-semibold text-gray-200 truncate flex-1">
+        <span className="text-xs font-semibold text-text-primary truncate flex-1">
           {instance ? instance.presetName : preset.name}
         </span>
         {instance && (
@@ -51,8 +51,8 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
       </div>
 
       {/* Grid Preview (larger) */}
-      <div className="bg-gray-800/30 rounded-lg p-2">
-        <div className="text-[10px] text-gray-500 mb-1.5">Pad Layout + Finger Assignment</div>
+      <div className="bg-bg-card/30 rounded-lg p-2">
+        <div className="text-[10px] text-text-tertiary mb-1.5">Pad Layout + Finger Assignment</div>
         <InspectorGridPreview
           pads={pads}
           boundingBox={instance?.boundingBox ?? preset.boundingBox}
@@ -62,10 +62,10 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
       </div>
 
       {/* Finger Assignment Table */}
-      <div className="bg-gray-800/30 rounded-lg p-2">
-        <div className="text-[10px] text-gray-500 mb-1.5">Finger Assignments</div>
+      <div className="bg-bg-card/30 rounded-lg p-2">
+        <div className="text-[10px] text-text-tertiary mb-1.5">Finger Assignments</div>
         {pads.length === 0 && (
-          <div className="text-[10px] text-gray-600 italic">No pad layout yet — assign pads to place this preset</div>
+          <div className="text-[10px] text-text-tertiary italic">No pad layout yet — assign pads to place this preset</div>
         )}
         <div className="space-y-0.5">
           {pads.map((pad, i) => {
@@ -76,7 +76,7 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
                   className="w-2 h-2 rounded-full flex-shrink-0"
                   style={{ backgroundColor: lane?.color ?? '#888' }}
                 />
-                <span className="text-gray-400 truncate flex-1">
+                <span className="text-text-secondary truncate flex-1">
                   {lane?.name ?? 'a removed lane'}
                 </span>
                 {pad.hand && pad.finger ? (
@@ -84,12 +84,12 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
                     <span style={{ color: handColor(pad.hand) ?? undefined }}>
                       {fingerLabel(pad.hand, pad.finger)}
                     </span>
-                    <span className="text-gray-600">
+                    <span className="text-text-tertiary">
                       {fingerOnlyName(pad.finger)}
                     </span>
                   </>
                 ) : (
-                  <span className="text-gray-500" title="No finger preference was set when the preset was saved">no finger</span>
+                  <span className="text-text-tertiary" title="No finger preference was set when the preset was saved">no finger</span>
                 )}
                 {pad.finger != null && !isPresetFingerVerified(pad) && (
                   <span className="text-amber-300/80" title="Not a finger preference when saved; not applied on placement">
@@ -103,9 +103,9 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
       </div>
 
       {/* Event Summary */}
-      <div className="bg-gray-800/30 rounded-lg p-2">
-        <div className="text-[10px] text-gray-500 mb-1.5">Event Pattern</div>
-        <div className="flex items-center gap-3 text-[10px] text-gray-400">
+      <div className="bg-bg-card/30 rounded-lg p-2">
+        <div className="text-[10px] text-text-tertiary mb-1.5">Event Pattern</div>
+        <div className="flex items-center gap-3 text-[10px] text-text-secondary">
           <span>{events.length} events</span>
           <span>{config.barCount} bars</span>
           <span>{config.subdivision} grid</span>
@@ -116,9 +116,9 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
       </div>
 
       {/* Diagnostic Metrics */}
-      <div className="bg-gray-800/30 rounded-lg p-2">
-        <div className="text-[10px] text-gray-500 mb-1">Metric Breakdown</div>
-        <div className="text-[10px] text-gray-600 mb-2 italic">
+      <div className="bg-bg-card/30 rounded-lg p-2">
+        <div className="text-[10px] text-text-tertiary mb-1">Metric Breakdown</div>
+        <div className="text-[10px] text-text-tertiary mb-2 italic">
           These metrics help validate the playability model. If a natural pattern scores
           poorly, the model may need recalibration.
         </div>
@@ -127,8 +127,8 @@ export function PresetInspector({ preset, instance, onRemoveInstance, onMirrorIn
 
       {/* Tags (library presets only) */}
       {!instance && (
-        <div className="bg-gray-800/30 rounded-lg p-2">
-          <div className="text-[10px] text-gray-500 mb-1.5">Tags</div>
+        <div className="bg-bg-card/30 rounded-lg p-2">
+          <div className="text-[10px] text-text-tertiary mb-1.5">Tags</div>
           <TagEditor presetId={preset.id} tags={preset.tags} />
         </div>
       )}
@@ -329,7 +329,7 @@ function DiagnosticMetrics({ pads }: { pads: PresetPad[] }) {
     };
   }, [pads]);
 
-  if (!metrics) return <div className="text-[10px] text-gray-600">No pad data</div>;
+  if (!metrics) return <div className="text-[10px] text-text-tertiary">No pad data</div>;
 
   const items = [
     {
@@ -357,12 +357,12 @@ function DiagnosticMetrics({ pads }: { pads: PresetPad[] }) {
       {items.map(item => (
         <div key={item.label}>
           <div className="flex items-center justify-between mb-0.5">
-            <span className="text-[10px] text-gray-400">{item.label}</span>
-            <span className="text-[10px] text-gray-500">{item.value}</span>
+            <span className="text-[10px] text-text-secondary">{item.label}</span>
+            <span className="text-[10px] text-text-tertiary">{item.value}</span>
           </div>
-          <div className="h-1 bg-gray-700 rounded-full overflow-hidden" title={item.description}>
+          <div className="h-1 bg-bg-hover rounded-full overflow-hidden" title={item.description}>
             <div
-              className="h-full rounded-full bg-gray-500 transition-all"
+              className="h-full rounded-full bg-bg-active transition-all"
               style={{ width: `${Math.max(5, item.bar * 100)}%` }}
             />
           </div>
@@ -408,11 +408,11 @@ function TagEditor({ presetId, tags }: { presetId: string; tags: string[] }) {
           {currentTags.map(tag => (
             <span
               key={tag}
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] rounded bg-gray-700/50 text-gray-300"
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] rounded bg-bg-hover/50 text-text-secondary"
             >
               {tag}
               <button
-                className="text-gray-500 hover:text-red-400 ml-0.5"
+                className="text-text-tertiary hover:text-red-400 ml-0.5"
                 onClick={() => handleRemoveTag(tag)}
               >
                 &times;
@@ -430,7 +430,7 @@ function TagEditor({ presetId, tags }: { presetId: string; tags: string[] }) {
         onKeyDown={e => {
           if (e.key === 'Enter') handleAddTag();
         }}
-        className="w-full px-2 py-1 text-[10px] bg-gray-800 border border-gray-700 rounded text-gray-300 placeholder-gray-600"
+        className="w-full px-2 py-1 text-[10px] bg-bg-card border border-border-default rounded text-text-secondary placeholder-gray-600"
       />
     </div>
   );

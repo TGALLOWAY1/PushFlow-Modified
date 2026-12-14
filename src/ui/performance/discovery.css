@@ -1,10 +1,8 @@
 .pd-home,
 .pf-show {
-  --gold: #ffde49;
-  --bg: #101115;
+  --bg: var(--bg-app);
   --muted: #a8a9ba;
   --border: #303139;
-  --display: 'Space Grotesk', Inter, sans-serif;
   background: var(--bg);
   color: #f8f8fb;
   min-height: 100dvh;
@@ -23,7 +21,6 @@
   width: min(91%, 1360px);
   margin: auto;
 }
-.pd-logo,
 .pd-action,
 .pd-nav .pd-container,
 .pd-tools,
@@ -45,24 +42,13 @@
   align-items: center;
 }
 .pd-nav {
-  background: #15161b;
+  background: var(--bg-nav);
   border-bottom: 1px solid #292a32;
   margin-bottom: 30px;
 }
 .pd-nav .pd-container {
   gap: clamp(26px, 4.6vw, 78px);
   min-height: 74px;
-}
-.pd-logo {
-  font: 700 25px/1 var(--display);
-  color: white;
-  gap: 9px;
-  letter-spacing: -1.4px;
-}
-.pd-logo svg {
-  color: var(--gold);
-  width: 34px;
-  transform: skew(-10deg);
 }
 .pd-nav nav {
   gap: 30px;

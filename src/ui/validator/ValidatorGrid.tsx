@@ -11,24 +11,12 @@ import { type Layout } from '../../types/layout';
 import { type Voice } from '../../types/voice';
 import { type PadFingerAssignment } from '../../types/executionPlan';
 import { type PerformanceMoment } from '../../types/performanceEvent';
+import { FINGER_NUMBER, fingerLabel } from '../../utils/fingerNotation';
 import { type FingerType } from '../../types/fingerModel';
 import { padKey, parsePadKey } from '../../types/padGrid';
 
 const ROWS = 8;
 const COLS = 8;
-
-const HAND_COLORS = {
-  left: { bg: 'bg-blue-500/20', border: 'border-blue-500/40', text: 'text-blue-300' },
-  right: { bg: 'bg-purple-500/20', border: 'border-purple-500/40', text: 'text-purple-300' },
-};
-
-const FINGER_LABELS: Record<FingerType, string> = {
-  thumb: '1',
-  index: '2',
-  middle: '3',
-  ring: 'Rn',
-  pinky: '5',
-};
 
 const ALL_FINGERS: FingerType[] = ['thumb', 'index', 'middle', 'ring', 'pinky'];
 
@@ -111,13 +99,13 @@ export function ValidatorGrid({
         <div
           key={pk}
           className={`
-            relative w-14 h-14 rounded border text-center flex flex-col items-center justify-center
+            tool-pad relative rounded-md border text-center flex flex-col items-center justify-center
             transition-all duration-100 select-none
             ${voice
               ? owner
-                ? `${HAND_COLORS[owner.hand].bg} ${HAND_COLORS[owner.hand].border}`
-                : 'bg-gray-700/50 border-gray-500/40'
-              : 'bg-gray-900/30 border-gray-800/40'}
+                ? owner.hand === 'left' ? 'bg-hand-left text-bg-app border-hand-left' : 'bg-hand-right text-bg-app border-hand-right'
+                : 'bg-bg-hover/50 border-border-strong/40'
+              : 'bg-[var(--bg-pad)] border-transparent'}
             ${isActive ? 'ring-1 ring-yellow-400/50' : ''}
             ${isViolated ? 'ring-2 ring-red-500/80' : ''}
             ${isDragSource ? 'opacity-30' : ''}
@@ -133,15 +121,15 @@ export function ValidatorGrid({
         >
           {/* Voice label */}
           {voice && (
-            <span className="text-[8px] text-gray-300 truncate w-full px-0.5 leading-tight">
+            <span className="text-pf-micro font-bold truncate w-full px-0.5 leading-tight">
               {voice.name.length > 8 ? voice.name.slice(0, 7) + '…' : voice.name}
             </span>
           )}
 
           {/* Finger label */}
           {owner && (
-            <span className={`text-[9px] font-mono ${HAND_COLORS[owner.hand].text}`}>
-              {owner.hand === 'left' ? 'L' : 'R'}-{FINGER_LABELS[owner.finger]}
+            <span className="text-pf-micro font-semibold">
+              {fingerLabel(owner.hand, owner.finger)}
             </span>
           )}
 
@@ -151,7 +139,7 @@ export function ValidatorGrid({
           )}
 
           {/* Pad coordinate (bottom) */}
-          <span className="absolute bottom-0 right-0.5 text-[7px] text-gray-600">
+          <span className="absolute bottom-0 right-1 text-[9px] opacity-75">
             {row},{col}
           </span>
         </div>,
@@ -167,7 +155,7 @@ export function ValidatorGrid({
   return (
     <div className="flex flex-col gap-1">
       {/* Grid */}
-      <div className="flex flex-col gap-1">{rows}</div>
+      <div className="tool-grid">{rows}</div>
 
       {/* Finger reassignment popover */}
       {editingPad && padFingerAssignment[editingPad] && (
@@ -221,12 +209,12 @@ function FingerPicker({
   const coord = parsePadKey(pk);
 
   return (
-    <div className="mt-2 p-3 bg-gray-800 border border-gray-600 rounded-lg">
+    <div className="mt-2 p-3 bg-bg-card border border-border-strong rounded-lg">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-text-secondary">
           Reassign finger for pad {coord ? `(${coord.row},${coord.col})` : pk}
         </span>
-        <button onClick={onClose} className="text-gray-500 hover:text-gray-300 text-xs">
+        <button onClick={onClose} className="text-text-tertiary hover:text-text-secondary text-xs">
           ✕
         </button>
       </div>
@@ -242,7 +230,7 @@ function FingerPicker({
                 ? h === 'left'
                   ? 'bg-blue-500/30 text-blue-300 border border-blue-500/50'
                   : 'bg-purple-500/30 text-purple-300 border border-purple-500/50'
-                : 'bg-gray-700 text-gray-400 border border-gray-600'
+                : 'bg-bg-hover text-text-secondary border border-border-strong'
             }`}
           >
             {h}
@@ -256,13 +244,13 @@ function FingerPicker({
           <button
             key={f}
             onClick={() => onSelect(hand, f)}
-            className={`flex-1 text-[10px] px-1 py-1.5 rounded transition-colors ${
+            className={`flex-1 text-pf-micro px-1 py-1.5 rounded transition-colors ${
               hand === currentHand && f === currentFinger
                 ? 'bg-yellow-500/30 text-yellow-300 border border-yellow-500/50'
-                : 'bg-gray-700 text-gray-400 border border-gray-600 hover:bg-gray-600'
+                : 'bg-bg-hover text-text-secondary border border-border-strong hover:bg-bg-active'
             }`}
           >
-            {FINGER_LABELS[f]}
+            {FINGER_NUMBER[f]}
           </button>
         ))}
       </div>

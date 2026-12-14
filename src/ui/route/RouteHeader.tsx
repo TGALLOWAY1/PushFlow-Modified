@@ -1,3 +1,4 @@
+import { Brand } from '../components/shared/Brand';
 /**
  * The Performance Route's header (S9.2): back to the editor, the project's
  * name and facts ("120 BPM · 4/4 · 8 bars · 0:16"), the layout it shows (the
@@ -68,9 +69,10 @@ export function RouteHeader({ bars, onBack, editReasonId }: {
   return (
     <header
       data-testid="route-header"
-      className="flex items-center gap-4 px-4 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex-shrink-0"
+      className="studio-nav flex items-center gap-4 px-4 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] flex-shrink-0"
       style={{ height: ROUTE_HEADER_HEIGHT }}
     >
+      <Brand />
       <button
         type="button"
         data-testid="route-back"

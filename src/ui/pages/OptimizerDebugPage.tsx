@@ -14,7 +14,7 @@
  */
 
 import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ToolHeader } from '../components/shared/ToolHeader';
 import { type CandidateSolution } from '../../types/candidateSolution';
 import { type ExecutionPlanResult } from '../../types/executionPlan';
 import {
@@ -50,7 +50,6 @@ type SortDir = 'asc' | 'desc';
 type DebugTab = 'timeline' | 'fingers' | 'costs' | 'violations' | 'movement' | 'irrational' | 'sanity';
 
 export function OptimizerDebugPage() {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<DebugTab>('timeline');
   const [sortField, setSortField] = useState<SortField>('eventIndex');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
@@ -125,23 +124,17 @@ export function OptimizerDebugPage() {
 
   if (!result) {
     return (
-      <div className="min-h-screen bg-gray-950 text-gray-100 p-6">
+      <div className="studio-tools">
+        <ToolHeader title="Optimizer Debug Dashboard" />
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-2xl font-bold mb-4">Optimizer Debug Dashboard</h1>
-          <div className="bg-gray-900 rounded-lg p-8 text-center">
-            <p className="text-gray-400 mb-4">
+          <div className="bg-bg-panel rounded-lg p-8 text-center">
+            <p className="text-text-secondary mb-4">
               No optimization data available.
             </p>
-            <p className="text-gray-500 text-sm mb-6">
+            <p className="text-text-tertiary text-sm mb-6">
               Run an optimization from the Editor tab, then return here.
-              Data is exposed via <code className="bg-gray-800 px-1 rounded">window.__PUSHFLOW_DEBUG__</code>.
+              Data is exposed via <code className="bg-bg-card px-1 rounded">window.__PUSHFLOW_DEBUG__</code>.
             </p>
-            <button
-              onClick={() => navigate('/')}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded text-sm"
-            >
-              Go to Project Library
-            </button>
           </div>
         </div>
       </div>
@@ -159,20 +152,20 @@ export function OptimizerDebugPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 p-4">
+    <div className="studio-tools">
+      <ToolHeader title="Optimizer Debug Dashboard" />
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-xl font-bold">Optimizer Debug Dashboard</h1>
-            <p className="text-gray-500 text-xs mt-1">
+            <p className="text-text-tertiary text-xs mt-1">
               {records.length} events | Score: {result.score.toFixed(2)} | Unplayable: {result.unplayableCount} | Hard: {result.hardCount}
             </p>
           </div>
           <div className="flex items-center gap-3">
             {candidates.length > 1 && (
               <select
-                className="bg-gray-800 text-gray-200 px-3 py-1.5 rounded text-sm border border-gray-700"
+                className="bg-bg-card text-text-primary px-3 py-1.5 rounded text-sm border border-border-default"
                 value={selectedCandidate}
                 onChange={e => setSelectedCandidate(Number(e.target.value))}
               >
@@ -183,12 +176,6 @@ export function OptimizerDebugPage() {
                 ))}
               </select>
             )}
-            <button
-              onClick={() => navigate('/')}
-              className="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded text-sm"
-            >
-              Back
-            </button>
           </div>
         </div>
 
@@ -209,15 +196,15 @@ export function OptimizerDebugPage() {
         )}
 
         {/* Tab Bar */}
-        <div className="flex gap-1 mb-4 border-b border-gray-800 pb-1">
+        <div className="flex gap-1 mb-4 border-b border-border-subtle pb-1">
           {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-3 py-1.5 rounded-t text-sm transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-gray-800 text-white'
-                  : 'text-gray-400 hover:text-gray-200 hover:bg-gray-900'
+                  ? 'bg-bg-card text-white'
+                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-panel'
               }`}
             >
               {tab.label}
@@ -225,7 +212,7 @@ export function OptimizerDebugPage() {
                 <span className={`ml-1.5 px-1.5 py-0.5 rounded text-xs ${
                   tab.id === 'violations' || tab.id === 'irrational' || tab.id === 'sanity'
                     ? 'bg-red-900 text-red-300'
-                    : 'bg-gray-700 text-gray-300'
+                    : 'bg-bg-hover text-text-secondary'
                 }`}>
                   {tab.count}
                 </span>
@@ -235,7 +222,7 @@ export function OptimizerDebugPage() {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-gray-900 rounded-lg p-4">
+        <div className="bg-bg-panel rounded-lg p-4">
           {activeTab === 'timeline' && (
             <EventTimelineTab
               records={sortedRecords}
@@ -273,7 +260,7 @@ function EventTimelineTab({
 }) {
   const SortHeader = ({ field, label }: { field: SortField; label: string }) => (
     <th
-      className="px-2 py-1.5 text-left text-xs font-medium text-gray-400 cursor-pointer hover:text-gray-200 select-none"
+      className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary cursor-pointer hover:text-text-primary select-none"
       onClick={() => onSort(field)}
     >
       {label} {sortField === field ? (sortDir === 'asc' ? '↑' : '↓') : ''}
@@ -282,37 +269,37 @@ function EventTimelineTab({
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-2 text-gray-300">Event Timeline ({records.length} events)</h2>
+      <h2 className="text-sm font-semibold mb-2 text-text-secondary">Event Timeline ({records.length} events)</h2>
       <div className="overflow-auto max-h-[600px]">
         <table className="w-full text-xs">
-          <thead className="sticky top-0 bg-gray-900 z-10">
+          <thead className="sticky top-0 bg-bg-panel z-10">
             <tr>
               <SortHeader field="eventIndex" label="#" />
               <SortHeader field="timestamp" label="Time" />
-              <th className="px-2 py-1.5 text-left text-xs font-medium text-gray-400">Pad</th>
-              <th className="px-2 py-1.5 text-left text-xs font-medium text-gray-400">Hand</th>
-              <th className="px-2 py-1.5 text-left text-xs font-medium text-gray-400">Finger</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary">Pad</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary">Hand</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary">Finger</th>
               <SortHeader field="totalCost" label="Total Cost" />
               <SortHeader field="travel" label="Travel" />
               <SortHeader field="pose" label="Pose" />
               <SortHeader field="fingerPenalty" label="Finger" />
-              <th className="px-2 py-1.5 text-left text-xs font-medium text-gray-400">Zone</th>
-              <th className="px-2 py-1.5 text-left text-xs font-medium text-gray-400">Difficulty</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary">Zone</th>
+              <th className="px-2 py-1.5 text-left text-xs font-medium text-text-secondary">Difficulty</th>
             </tr>
           </thead>
           <tbody>
             {records.map(r => (
               <tr
                 key={r.eventIndex}
-                className={`border-t border-gray-800 hover:bg-gray-800/50 ${
+                className={`border-t border-border-subtle hover:bg-bg-card/50 ${
                   r.difficulty === 'Unplayable' ? 'bg-red-950/30' :
                   r.difficulty === 'Hard' ? 'bg-orange-950/20' :
                   ''
                 }`}
               >
-                <td className="px-2 py-1 text-gray-400">{r.eventIndex}</td>
-                <td className="px-2 py-1 text-gray-300">{r.timestamp.toFixed(3)}s</td>
-                <td className="px-2 py-1 font-mono text-gray-300">[{r.pad[0]},{r.pad[1]}]</td>
+                <td className="px-2 py-1 text-text-secondary">{r.eventIndex}</td>
+                <td className="px-2 py-1 text-text-secondary">{r.timestamp.toFixed(3)}s</td>
+                <td className="px-2 py-1 font-mono text-text-secondary">[{r.pad[0]},{r.pad[1]}]</td>
                 <td className="px-2 py-1">
                   <span className={`px-1.5 py-0.5 rounded text-xs ${
                     r.hand === 'left' ? 'bg-blue-900/50 text-blue-300' :
@@ -322,14 +309,14 @@ function EventTimelineTab({
                     {r.hand}
                   </span>
                 </td>
-                <td className="px-2 py-1 text-gray-300">{r.finger ?? '—'}</td>
+                <td className="px-2 py-1 text-text-secondary">{r.finger ?? '—'}</td>
                 <td className="px-2 py-1 font-mono">
                   <CostBadge value={r.totalCost} />
                 </td>
-                <td className="px-2 py-1 font-mono text-gray-400">{r.costs.travel.toFixed(1)}</td>
-                <td className="px-2 py-1 font-mono text-gray-400">{r.costs.pose.toFixed(1)}</td>
-                <td className="px-2 py-1 font-mono text-gray-400">{r.costs.fingerPenalty.toFixed(1)}</td>
-                <td className="px-2 py-1 font-mono text-gray-400">
+                <td className="px-2 py-1 font-mono text-text-secondary">{r.costs.travel.toFixed(1)}</td>
+                <td className="px-2 py-1 font-mono text-text-secondary">{r.costs.pose.toFixed(1)}</td>
+                <td className="px-2 py-1 font-mono text-text-secondary">{r.costs.fingerPenalty.toFixed(1)}</td>
+                <td className="px-2 py-1 font-mono text-text-secondary">
                   {r.costs.zoneViolation > 0 ? r.costs.zoneViolation.toFixed(1) : '—'}
                 </td>
                 <td className="px-2 py-1">
@@ -365,11 +352,11 @@ function FingerUsageTab({
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-3 text-gray-300">Finger Usage Distribution</h2>
+      <h2 className="text-sm font-semibold mb-3 text-text-secondary">Finger Usage Distribution</h2>
       <div className="grid grid-cols-2 gap-6">
         {/* Combined */}
         <div>
-          <h3 className="text-xs text-gray-400 mb-2">Combined</h3>
+          <h3 className="text-xs text-text-secondary mb-2">Combined</h3>
           <div className="space-y-2">
             {fingers.map(f => (
               <BarRow key={f.key} label={f.name} value={usage[f.key]} warn={f.key === 'pinky' && usage.pinky > 20} />
@@ -381,7 +368,7 @@ function FingerUsageTab({
         <div className="space-y-4">
           {(['left', 'right'] as const).map(hand => (
             <div key={hand}>
-              <h3 className="text-xs text-gray-400 mb-2">{hand === 'left' ? 'Left Hand' : 'Right Hand'}</h3>
+              <h3 className="text-xs text-text-secondary mb-2">{hand === 'left' ? 'Left Hand' : 'Right Hand'}</h3>
               <div className="space-y-1">
                 {fingers.map(f => {
                   const val = report?.fingerUsage[hand]?.[f.key] ?? 0;
@@ -396,10 +383,10 @@ function FingerUsageTab({
       {/* Hand Balance */}
       {report && (
         <div className="mt-6">
-          <h3 className="text-xs text-gray-400 mb-2">Hand Balance</h3>
+          <h3 className="text-xs text-text-secondary mb-2">Hand Balance</h3>
           <div className="flex gap-2 items-center">
             <span className="text-blue-400 text-xs w-16 text-right">Left {report.handUsage.left.toFixed(1)}%</span>
-            <div className="flex-1 h-4 bg-gray-800 rounded overflow-hidden flex">
+            <div className="flex-1 h-4 bg-bg-card rounded overflow-hidden flex">
               <div className="bg-blue-600" style={{ width: `${report.handUsage.left}%` }} />
               <div className="bg-green-600" style={{ width: `${report.handUsage.right}%` }} />
               <div className="bg-red-600" style={{ width: `${report.handUsage.unplayable}%` }} />
@@ -447,47 +434,47 @@ function CostBreakdownTab({
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-3 text-gray-300">Cost Breakdown (Totals)</h2>
+      <h2 className="text-sm font-semibold mb-3 text-text-secondary">Cost Breakdown (Totals)</h2>
       <div className="space-y-2 mb-6">
         {components.map(c => (
           <div key={c.label} className="flex items-center gap-2">
-            <span className="text-xs text-gray-400 w-32 text-right">{c.label}</span>
-            <div className="flex-1 h-5 bg-gray-800 rounded overflow-hidden">
+            <span className="text-xs text-text-secondary w-32 text-right">{c.label}</span>
+            <div className="flex-1 h-5 bg-bg-card rounded overflow-hidden">
               <div
                 className={`h-full ${c.color} transition-all`}
                 style={{ width: `${(c.value / maxVal) * 100}%` }}
               />
             </div>
-            <span className="text-xs font-mono text-gray-300 w-16">{c.value.toFixed(1)}</span>
+            <span className="text-xs font-mono text-text-secondary w-16">{c.value.toFixed(1)}</span>
           </div>
         ))}
       </div>
 
       <div className="flex items-center gap-2 mb-4 text-sm">
-        <span className="text-gray-400">Total Cost:</span>
+        <span className="text-text-secondary">Total Cost:</span>
         <span className="font-mono font-bold text-white">{costs.total.toFixed(2)}</span>
       </div>
 
       {/* Top Expensive Events */}
-      <h3 className="text-xs text-gray-400 mb-2">Top 10 Most Expensive Events</h3>
+      <h3 className="text-xs text-text-secondary mb-2">Top 10 Most Expensive Events</h3>
       <table className="w-full text-xs">
         <thead>
           <tr>
-            <th className="px-2 py-1 text-left text-gray-400">#</th>
-            <th className="px-2 py-1 text-left text-gray-400">Pad</th>
-            <th className="px-2 py-1 text-left text-gray-400">Hand/Finger</th>
-            <th className="px-2 py-1 text-left text-gray-400">Cost</th>
-            <th className="px-2 py-1 text-left text-gray-400">Breakdown</th>
+            <th className="px-2 py-1 text-left text-text-secondary">#</th>
+            <th className="px-2 py-1 text-left text-text-secondary">Pad</th>
+            <th className="px-2 py-1 text-left text-text-secondary">Hand/Finger</th>
+            <th className="px-2 py-1 text-left text-text-secondary">Cost</th>
+            <th className="px-2 py-1 text-left text-text-secondary">Breakdown</th>
           </tr>
         </thead>
         <tbody>
           {topExpensive.map(r => (
-            <tr key={r.eventIndex} className="border-t border-gray-800">
+            <tr key={r.eventIndex} className="border-t border-border-subtle">
               <td className="px-2 py-1">{r.eventIndex}</td>
               <td className="px-2 py-1 font-mono">[{r.pad[0]},{r.pad[1]}]</td>
               <td className="px-2 py-1">{r.hand} {r.finger}</td>
               <td className="px-2 py-1 font-mono"><CostBadge value={r.totalCost} /></td>
-              <td className="px-2 py-1 text-gray-500">
+              <td className="px-2 py-1 text-text-tertiary">
                 T:{r.costs.travel.toFixed(1)} P:{r.costs.pose.toFixed(1)} F:{r.costs.fingerPenalty.toFixed(1)}
               </td>
             </tr>
@@ -513,24 +500,24 @@ function ViolationsTab({ violations }: { violations: ConstraintViolation[] }) {
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-2 text-gray-300">
+      <h2 className="text-sm font-semibold mb-2 text-text-secondary">
         Constraint Violations ({violations.length})
       </h2>
       <div className="overflow-auto max-h-[500px]">
         <table className="w-full text-xs">
-          <thead className="sticky top-0 bg-gray-900">
+          <thead className="sticky top-0 bg-bg-panel">
             <tr>
-              <th className="px-2 py-1.5 text-left text-gray-400">Event</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Constraint</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Type</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Actual</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Limit</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Explanation</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Event</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Constraint</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Type</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Actual</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Limit</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Explanation</th>
             </tr>
           </thead>
           <tbody>
             {violations.map((v, i) => (
-              <tr key={i} className={`border-t border-gray-800 ${v.type === 'hard' ? 'bg-red-950/20' : ''}`}>
+              <tr key={i} className={`border-t border-border-subtle ${v.type === 'hard' ? 'bg-red-950/20' : ''}`}>
                 <td className="px-2 py-1">{v.eventIndex}</td>
                 <td className="px-2 py-1 font-mono">{v.constraintName}</td>
                 <td className="px-2 py-1">
@@ -542,7 +529,7 @@ function ViolationsTab({ violations }: { violations: ConstraintViolation[] }) {
                 </td>
                 <td className="px-2 py-1 font-mono">{v.actual === Infinity ? '∞' : v.actual.toFixed(1)}</td>
                 <td className="px-2 py-1 font-mono">{v.limit.toFixed(1)}</td>
-                <td className="px-2 py-1 text-gray-400">{v.explanation}</td>
+                <td className="px-2 py-1 text-text-secondary">{v.explanation}</td>
               </tr>
             ))}
           </tbody>
@@ -562,7 +549,7 @@ function MovementTab({ vizData }: { vizData: VisualizationData }) {
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-2 text-gray-300">
+      <h2 className="text-sm font-semibold mb-2 text-text-secondary">
         Movement Analysis ({moves.length} transitions)
       </h2>
 
@@ -582,20 +569,20 @@ function MovementTab({ vizData }: { vizData: VisualizationData }) {
       {/* Long Jumps Table */}
       {longJumps.length > 0 && (
         <>
-          <h3 className="text-xs text-gray-400 mb-2">Long Jumps (&gt;3 grid units)</h3>
+          <h3 className="text-xs text-text-secondary mb-2">Long Jumps (&gt;3 grid units)</h3>
           <table className="w-full text-xs">
             <thead>
               <tr>
-                <th className="px-2 py-1 text-left text-gray-400">Event</th>
-                <th className="px-2 py-1 text-left text-gray-400">From</th>
-                <th className="px-2 py-1 text-left text-gray-400">To</th>
-                <th className="px-2 py-1 text-left text-gray-400">Distance</th>
-                <th className="px-2 py-1 text-left text-gray-400">Hand</th>
+                <th className="px-2 py-1 text-left text-text-secondary">Event</th>
+                <th className="px-2 py-1 text-left text-text-secondary">From</th>
+                <th className="px-2 py-1 text-left text-text-secondary">To</th>
+                <th className="px-2 py-1 text-left text-text-secondary">Distance</th>
+                <th className="px-2 py-1 text-left text-text-secondary">Hand</th>
               </tr>
             </thead>
             <tbody>
               {longJumps.slice(0, 20).map(m => (
-                <tr key={m.eventIndex} className="border-t border-gray-800">
+                <tr key={m.eventIndex} className="border-t border-border-subtle">
                   <td className="px-2 py-1">{m.eventIndex}</td>
                   <td className="px-2 py-1 font-mono">[{m.fromPad[0]},{m.fromPad[1]}]</td>
                   <td className="px-2 py-1 font-mono">[{m.toPad[0]},{m.toPad[1]}]</td>
@@ -609,7 +596,7 @@ function MovementTab({ vizData }: { vizData: VisualizationData }) {
       )}
 
       {/* 8x8 Grid Heatmap (transitions) */}
-      <h3 className="text-xs text-gray-400 mb-2 mt-4">Pad Activity Heatmap</h3>
+      <h3 className="text-xs text-text-secondary mb-2 mt-4">Pad Activity Heatmap</h3>
       <PadHeatmap moves={moves} />
     </div>
   );
@@ -636,24 +623,24 @@ function IrrationalTab({ flags }: { flags: IrrationalAssignment[] }) {
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-2 text-gray-300">
+      <h2 className="text-sm font-semibold mb-2 text-text-secondary">
         Irrational Finger Assignments ({flags.length})
       </h2>
       <div className="overflow-auto max-h-[500px]">
         <table className="w-full text-xs">
-          <thead className="sticky top-0 bg-gray-900">
+          <thead className="sticky top-0 bg-bg-panel">
             <tr>
-              <th className="px-2 py-1.5 text-left text-gray-400">Event</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Finger</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Rule</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Severity</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Explanation</th>
-              <th className="px-2 py-1.5 text-left text-gray-400">Better Options</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Event</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Finger</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Rule</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Severity</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Explanation</th>
+              <th className="px-2 py-1.5 text-left text-text-secondary">Better Options</th>
             </tr>
           </thead>
           <tbody>
             {flags.map((f, i) => (
-              <tr key={i} className="border-t border-gray-800">
+              <tr key={i} className="border-t border-border-subtle">
                 <td className="px-2 py-1">{f.eventIndex}</td>
                 <td className="px-2 py-1">{f.assignedFinger}</td>
                 <td className="px-2 py-1 font-mono">{f.ruleName}</td>
@@ -662,7 +649,7 @@ function IrrationalTab({ flags }: { flags: IrrationalAssignment[] }) {
                     {f.severity}
                   </span>
                 </td>
-                <td className="px-2 py-1 text-gray-400">{f.explanation}</td>
+                <td className="px-2 py-1 text-text-secondary">{f.explanation}</td>
                 <td className="px-2 py-1 text-green-400">{f.betterAlternatives.join(', ')}</td>
               </tr>
             ))}
@@ -678,11 +665,11 @@ function IrrationalTab({ flags }: { flags: IrrationalAssignment[] }) {
 // ============================================================================
 
 function SanityTab({ report }: { report: SanityCheckReport | null }) {
-  if (!report) return <p className="text-gray-400 text-sm">No data.</p>;
+  if (!report) return <p className="text-text-secondary text-sm">No data.</p>;
 
   return (
     <div>
-      <h2 className="text-sm font-semibold mb-3 text-gray-300">
+      <h2 className="text-sm font-semibold mb-3 text-text-secondary">
         Sanity Checks — {report.allPassed ? 'ALL PASSED' : `${report.errors} error(s), ${report.warnings} warning(s)`}
       </h2>
       <div className="space-y-2">
@@ -697,12 +684,12 @@ function SanityTab({ report }: { report: SanityCheckReport | null }) {
               {c.passed ? '✓' : '✕'}
             </span>
             <div className="flex-1">
-              <p className="text-xs font-medium text-gray-200">{c.name}</p>
-              <p className="text-xs text-gray-400">{c.message}</p>
+              <p className="text-xs font-medium text-text-primary">{c.name}</p>
+              <p className="text-xs text-text-secondary">{c.message}</p>
             </div>
             <div className="text-right">
-              <p className="text-xs font-mono text-gray-300">{c.actual.toFixed(1)}</p>
-              <p className="text-xs text-gray-500">limit: {c.threshold.toFixed(1)}</p>
+              <p className="text-xs font-mono text-text-secondary">{c.actual.toFixed(1)}</p>
+              <p className="text-xs text-text-tertiary">limit: {c.threshold.toFixed(1)}</p>
             </div>
           </div>
         ))}
@@ -727,20 +714,20 @@ function DifficultyBadge({ level }: { level: string }) {
     Hard: 'bg-orange-900/50 text-orange-300',
     Unplayable: 'bg-red-900/50 text-red-300',
   };
-  return <span className={`px-1.5 py-0.5 rounded text-xs ${styles[level] ?? 'text-gray-400'}`}>{level}</span>;
+  return <span className={`px-1.5 py-0.5 rounded text-xs ${styles[level] ?? 'text-text-secondary'}`}>{level}</span>;
 }
 
 function BarRow({ label, value, warn, small }: { label: string; value: number; warn?: boolean; small?: boolean }) {
   return (
     <div className={`flex items-center gap-2 ${small ? '' : ''}`}>
-      <span className={`text-xs text-gray-400 ${small ? 'w-16' : 'w-20'} text-right`}>{label}</span>
-      <div className={`flex-1 ${small ? 'h-3' : 'h-5'} bg-gray-800 rounded overflow-hidden`}>
+      <span className={`text-xs text-text-secondary ${small ? 'w-16' : 'w-20'} text-right`}>{label}</span>
+      <div className={`flex-1 ${small ? 'h-3' : 'h-5'} bg-bg-card rounded overflow-hidden`}>
         <div
           className={`h-full transition-all rounded ${warn ? 'bg-red-500' : 'bg-blue-500'}`}
           style={{ width: `${Math.min(value, 100)}%` }}
         />
       </div>
-      <span className={`text-xs font-mono ${warn ? 'text-red-400' : 'text-gray-300'} w-12`}>
+      <span className={`text-xs font-mono ${warn ? 'text-red-400' : 'text-text-secondary'} w-12`}>
         {value.toFixed(1)}%
       </span>
     </div>
@@ -749,9 +736,9 @@ function BarRow({ label, value, warn, small }: { label: string; value: number; w
 
 function StatBox({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
-    <div className={`p-2 rounded ${warn ? 'bg-red-950/30 border border-red-800' : 'bg-gray-800'}`}>
-      <p className="text-xs text-gray-400">{label}</p>
-      <p className={`text-lg font-mono font-bold ${warn ? 'text-red-400' : 'text-gray-200'}`}>{value}</p>
+    <div className={`p-2 rounded ${warn ? 'bg-red-950/30 border border-red-800' : 'bg-bg-card'}`}>
+      <p className="text-xs text-text-secondary">{label}</p>
+      <p className={`text-lg font-mono font-bold ${warn ? 'text-red-400' : 'text-text-primary'}`}>{value}</p>
     </div>
   );
 }
@@ -775,7 +762,7 @@ function PadHeatmap({ moves }: { moves: import('../../engine/debug').MovementDis
           const count = hits[row][col];
           const intensity = count / maxHits;
           const bg = count === 0
-            ? 'bg-gray-800'
+            ? 'bg-bg-card'
             : intensity > 0.7 ? 'bg-red-600' : intensity > 0.3 ? 'bg-orange-600' : 'bg-blue-600';
           return (
             <div

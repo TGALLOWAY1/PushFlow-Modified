@@ -17,7 +17,8 @@ import {
   Package,
   Activity,
 } from 'lucide-react';
-import { Brand, cover, Help } from './Discovery';
+import { Brand } from '../components/shared/Brand';
+import { cover, Help } from './Discovery';
 import { archive } from '../../performance/export';
 import { arrange } from '../../performance/planner';
 import { inRange, setPreset, settingsAt } from '../../performance/project';

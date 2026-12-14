@@ -174,9 +174,9 @@ function OverviewInfographic() {
               <div className="w-10 h-10 rounded-pf-lg bg-[var(--bg-hover)] border border-[var(--border-subtle)] flex items-center justify-center">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
               </div>
-              <span className="text-[9px] text-gray-500">MIDI Import</span>
+              <span className="text-[9px] text-text-tertiary">MIDI Import</span>
             </div>
-            <div className="text-[10px] text-gray-500 space-y-0.5">
+            <div className="text-[10px] text-text-tertiary space-y-0.5">
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-red-400/80" /> Kick</div>
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-amber-400/80" /> Snare</div>
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-cyan-400/80" /> Closed HH</div>
@@ -205,14 +205,14 @@ function OverviewInfographic() {
                       <div key={j} className="w-3 h-3 rounded-sm" style={{ backgroundColor: c, opacity: 0.7 }} />
                     ))}
                   </div>
-                  <span className="text-[8px] text-gray-600 text-center leading-tight">{ev.label}</span>
+                  <span className="text-[8px] text-text-tertiary text-center leading-tight">{ev.label}</span>
                 </div>
               ))}
             </div>
-            <p className="text-[9px] text-gray-600 text-center">
+            <p className="text-[9px] text-text-tertiary text-center">
               Each event = everything played at one moment in time
             </p>
-            <p data-testid="learn-event-identity" className="text-[9px] text-gray-600 text-center leading-snug">
+            <p data-testid="learn-event-identity" className="text-[9px] text-text-tertiary text-center leading-snug">
               Events are numbered once for the whole song (Event 12 &middot; 3.2.3), placed or not, so the Events list, the chart, the timeline and the grid always mean the same event.
             </p>
           </div>
@@ -222,20 +222,20 @@ function OverviewInfographic() {
         <InfoCard step="3" category="Layout and Finger Mapping" title="Map Sounds to Pads and Fingers">
           <div className="flex items-center gap-3">
             <MiniGrid />
-            <div className="text-[9px] text-gray-500 space-y-1">
+            <div className="text-[9px] text-text-tertiary space-y-1">
               <div className="flex items-center gap-1">
                 <span className="text-blue-400">L1-L5</span>
-                <span className="text-gray-600">|</span>
+                <span className="text-text-tertiary">|</span>
                 <span className="text-orange-400">R1-R5</span>
               </div>
-              <p className="text-gray-600 leading-snug">
+              <p className="text-text-tertiary leading-snug">
                 8&times;8 Push grid maps pad location + intended finger/hand usage
               </p>
               <div className="flex gap-0.5 mt-1">
                 <div className="w-6 h-1 rounded-full bg-blue-500/30" />
                 <div className="w-6 h-1 rounded-full bg-orange-500/30" />
               </div>
-              <p className="text-[8px] text-gray-700">Hand zone hints</p>
+              <p className="text-[8px] text-text-tertiary">Hand zone hints</p>
             </div>
           </div>
         </InfoCard>
@@ -273,32 +273,32 @@ function OverviewInfographic() {
                 <circle cx="45" cy="40" r="2" fill="#f97316" opacity="0.5" />
               </svg>
             </div>
-            <div className="text-[9px] text-gray-500 space-y-1">
-              <div className="text-[10px] text-gray-400">Moment view:</div>
-              <p className="text-gray-600 leading-snug" data-testid="learn-more-moment-view">
+            <div className="text-[9px] text-text-tertiary space-y-1">
+              <div className="text-[10px] text-text-secondary">Moment view:</div>
+              <p className="text-text-tertiary leading-snug" data-testid="learn-more-moment-view">
                 The selected event&apos;s pads keep their Sound&apos;s colour and name and gain a ring in the hand&apos;s colour and a finger badge (L2); every other pad dims. The view beside the grid (O cycles it):
               </p>
-              <ul data-testid="learn-more-moment-views" className="text-gray-600 leading-snug space-y-0.5">
+              <ul data-testid="learn-more-moment-views" className="text-text-tertiary leading-snug space-y-0.5">
                 {MOMENT_VIEWS.map(view => (
-                  <li key={view.id} data-view={view.id}><span className="text-gray-400">{view.label}</span>: {view.description}</li>
+                  <li key={view.id} data-view={view.id}><span className="text-text-secondary">{view.label}</span>: {view.description}</li>
                 ))}
               </ul>
-              <p className="text-gray-600 leading-snug" data-testid="learn-more-moment-marks">
+              <p className="text-text-tertiary leading-snug" data-testid="learn-more-moment-marks">
                 The next event&apos;s pads get a dashed outline in the hand&apos;s colour, &ldquo;+1&rdquo; and their finger; the previous event&apos;s a faint outline and &ldquo;&minus;1&rdquo;. An arrow runs from each finger&apos;s last pad (else its hand&apos;s) to its next strike when it moves.
               </p>
-              <p className="text-[8px] text-gray-700" data-testid="learn-more-moment-playback">
+              <p className="text-[8px] text-text-tertiary" data-testid="learn-more-moment-playback">
                 During playback the playhead drives the same view: strikes flash at full intensity with their fingers, and the next fingers, shown large, and nothing dims; the panel beside the grid follows the playhead too. Stop brings back the event you picked; with none picked, the grid stays on the event where playback stopped. While playing, &larr;/&rarr; move the playhead by an event.
               </p>
-              <p className="text-[8px] text-gray-700" data-testid="learn-more-rehearse">
+              <p className="text-[8px] text-text-tertiary" data-testid="learn-more-rehearse">
                 Rehearse (on the selected Events row, the panel beside the grid and the chart) loops the event&apos;s bar and the next, at {REHEARSE_SPEEDS.map(rehearseSpeedWords).join(', ')}, and plays after a count-in. The Metronome&apos;s menu sets the count-in for every Play ({COUNT_IN_CHOICES.map(c => c.label).join(', ')}), counted over the grid; Rehearse always counts in at least a bar.
               </p>
-              <p className="text-[8px] text-gray-700" data-testid="learn-more-mute-vs-exclude">
+              <p className="text-[8px] text-text-tertiary" data-testid="learn-more-mute-vs-exclude">
                 Mute and Solo (S and M on a Sound&apos;s row) only change what you hear in rehearsal: while any Sound is soloed only soloed Sounds sound, otherwise every Sound but the muted ones (Alt-click on S solos just that one). They never change a verdict, a score, a fingering or the layout, a muted pad stays editable, and they reset when the project is closed. To leave a Sound out of the analysis, use Exclude from analysis in its &#8943; menu: it is saved with the project, can be undone, is marked with a crossed circle on its row, its pads and its lane, and the scope line counts it; its notes stay in the timeline, marked not analysed, and Generate keeps its pad.
               </p>
-              <p className="text-[8px] text-gray-700" data-testid="learn-more-practice-aids">
+              <p className="text-[8px] text-text-tertiary" data-testid="learn-more-practice-aids">
                 Hits&apos; menu in the transport sets the click&apos;s and the hits&apos; levels, and which hand you practise ({HANDS_FILTERS.map(f => f.label).join(', ')}): with one hand chosen, the other hand&apos;s strikes are silent and its pads and notes dimmed, going by the plan&apos;s hand for each note. Alt-click a pad, or the play button in its inspector, to hear its Sound. None of these changes a verdict or a score, and they reset when the project is closed.
               </p>
-              <p className="text-[8px] text-gray-700" data-testid="learn-more-rehearse-view">
+              <p className="text-[8px] text-text-tertiary" data-testid="learn-more-rehearse-view">
                 Rehearse view (beside the timeline drawer&apos;s collapse button) collapses both side panels, so the grid, the panel beside it and the timeline get the room; turning it off, or opening a panel, brings them back as they were. It is remembered on this device and changes nothing else.
               </p>
             </div>
@@ -311,7 +311,7 @@ function OverviewInfographic() {
             <div className="flex gap-2 justify-center">
               {['A', 'B', 'C'].map((label, i) => (
                 <div key={label} className="text-center">
-                  <div className="text-[8px] text-gray-500 mb-0.5">Candidate {label}</div>
+                  <div className="text-[8px] text-text-tertiary mb-0.5">Candidate {label}</div>
                   <MiniGrid size={0.5} seed={i} />
                   <div className="mt-1 flex gap-px justify-center">
                     <div className="h-1 rounded-full" style={{ width: [18, 22, 14][i], backgroundColor: '#3b82f6', opacity: 0.6 }} />
@@ -320,7 +320,7 @@ function OverviewInfographic() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-between text-[8px] text-gray-600 px-2">
+            <div className="flex justify-between text-[8px] text-text-tertiary px-2">
               <span>easier layout</span>
               <span>smoother transitions</span>
               <span>lower strain</span>

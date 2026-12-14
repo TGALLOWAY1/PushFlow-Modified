@@ -348,7 +348,7 @@ function QuickStat({ label, value, quality, subtitle, wording = false, testId }:
   testId?: string;
 }) {
   const colors = {
-    good: 'text-green-400 border-green-500/15 bg-green-500/5',
+    good: 'text-emerald-300 border-emerald-400/15 bg-emerald-400/5',
     ok: 'text-[var(--text-primary)] border-[var(--border-default)] bg-[var(--bg-card)]',
     bad: 'text-red-400 border-red-500/15 bg-red-500/5',
   };
@@ -357,7 +357,7 @@ function QuickStat({ label, value, quality, subtitle, wording = false, testId }:
   return (
     <div className={`px-2 py-1.5 rounded-pf-md border text-center ${style}`} title={subtitle} data-testid={testId}>
       <div className="text-pf-micro text-[var(--text-tertiary)] uppercase tracking-wider">{label}</div>
-      <div className={wording ? 'text-pf-micro leading-[18px] text-[var(--text-secondary)] whitespace-nowrap' : 'text-pf-sm font-mono font-medium tabular-nums'}>{value}</div>
+      <div className={wording ? 'text-pf-micro leading-[18px] text-[var(--text-secondary)] whitespace-nowrap' : 'text-pf-lg font-headline font-bold tabular-nums'}>{value}</div>
     </div>
   );
 }

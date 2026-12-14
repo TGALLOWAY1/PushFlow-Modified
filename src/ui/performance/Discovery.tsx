@@ -1,3 +1,4 @@
+import { Brand } from '../components/shared/Brand';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -35,17 +36,6 @@ export async function load(url: string, sources?: Sources) {
   const res = await fetch(sources?.[url] ?? sourcesRoot + url);
   if (!res.ok) throw Error('Could not open ' + url);
   return res;
-}
-
-export function Brand() {
-  return (
-    <span className="pd-logo">
-      <svg viewBox="0 0 36 32" aria-hidden="true" fill="currentColor">
-        <path d="M1 14a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM10 6a3 3 0 0 1 6 0v20a3 3 0 0 1-6 0zM19 10a3 3 0 0 1 6 0v12a3 3 0 0 1-6 0zM28 14a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0z" />
-      </svg>
-      PushFlow
-    </span>
-  );
 }
 
 export function Help() {

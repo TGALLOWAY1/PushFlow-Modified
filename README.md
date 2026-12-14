@@ -51,15 +51,13 @@ Use **My projects** to map individual sounds, compare candidate layouts and insp
 - Sounds persist across all layout operations: cloning, promotion, variant saving, and discard
 - Color-coded sounds panel with hit count, grid position, hand/finger preference controls
 
-### Interactive 8x8 Push Grid
-- Drag-and-drop sound assignment to the 64-pad grid
-- Left Hand / Right Hand zone visualization
-- Timeline-linked mode: grid highlights active pads during playback
-- Onion skin overlay for comparing transitions visually
-- Placement lock icons on locked pads
-- Finger assignment overlay per event
+### Interactive 8×8 Push Grid
 
-![Demo project after choosing Suggest a starting layout](docs/screenshots/readme/editor-workspace.png)
+Drag a sound onto a pad, or choose **Suggest a starting layout** to try a two-handed arrangement. The pad and its timeline notes use the same sound color. Lock a pad to keep it in place while you generate alternatives.
+
+![The layout editor with seven sounds on the Push grid, a numbered finger guide, the timeline and layout analysis](docs/screenshots/readme/editor-workspace.png)
+
+The **Finger guide** shows how to read each assignment. **L2** means left index finger and **R3** means right middle finger. Select a note to see which pads to strike together. Use <kbd>←</kbd> and <kbd>→</kbd> to step through events, or hold <kbd>Shift</kbd> to jump between difficult ones.
 
 ### Layout Workflow
 PushFlow uses a three-tier layout lifecycle:
@@ -107,6 +105,17 @@ PushFlow uses a three-tier layout lifecycle:
 - **Loop region** — drag across the bar ruler to mark a passage and repeat it
 - Muted sounds are silent but still shown, so they can always be un-muted
 - All sound streams shown, including unplayable events
+
+### Performance Route
+
+Choose **Route** in the editor to see the whole song. The upper lanes show your sections and Push modes. The lower lanes show what Ableton plays. The route follows the active layout while you preview alternatives in the editor.
+
+<details>
+<summary>See the Performance Route for the demo project</summary>
+
+![The demo project in Performance Route with its section, Push mode lane and seven aligned MIDI lanes](docs/screenshots/readme/performance-route.png)
+
+</details>
 
 ### Layout Candidates
 - Generated candidate list with tradeoff profile summaries
@@ -345,9 +354,6 @@ That progression is the core contract of the product: PushFlow starts with music
 2. Under **Source**, select **GitHub Actions** (not "Deploy from a branch")
 3. Push to `main` — `.github/workflows/deploy.yml` builds and deploys `dist/`
 4. Visit `https://tgalloway1.github.io/PushFlow-Modified/`
-
-### Replace Placeholder Favicon
-The favicon (`public/favicon.svg`) can be replaced with a designed icon when ready. (The PWA icons that used to sit beside it went with the PWA service worker, removed in March.)
 
 ---
 

@@ -10,6 +10,7 @@
  *   performance-workspace.png  the pads and matching performance MIDI
  *   instrument-handoff.png     the Pulse riff over automatic drum backing
  *   editor-workspace.png       the workspace after "Suggest a starting layout"
+ *   performance-route.png      the song on the Performance Route
  *   generated-layouts.png      candidate A, inspected read-only after Generate
  *   project-library.png        the Library with the demo project
  *
@@ -101,15 +102,20 @@ async function main() {
     console.log('Suggesting a starting layout…');
     await page.getByRole('button', { name: 'Suggest a starting layout' }).click({ timeout: 30_000 });
     await page.getByTestId('save-status').and(page.locator('[data-save-status="saved"]')).waitFor({ timeout: 30_000 });
-    await page.waitForTimeout(2500); // let the scoring worker fill the Layout summary
+    await page.getByTestId('analysis-numbers').waitFor();
+    await page.getByTestId('toast').first().waitFor({ state: 'hidden' });
     await screenshot(page, 'editor-workspace');
 
     console.log('Generating candidates…');
     await page.getByRole('button', { name: /^Generate( layouts from scratch)?$/ }).click();
     // After Generate the grid shows candidate A read-only (decision Q4).
-    await page.getByTestId('state-bar').and(page.locator('[data-read-only="true"]')).waitFor({ timeout: 180_000 });
+    await page.getByTestId('state-bar').and(page.locator('[data-read-only="true"]')).waitFor({ timeout: 300_000 });
     await page.waitForTimeout(1500);
     await screenshot(page, 'generated-layouts');
+
+    await page.getByTestId('toolbar-route').click();
+    await page.getByTestId('route-lane').first().waitFor();
+    await screenshot(page, 'performance-route');
 
     console.log('Back to the Library…');
     await page.goto(URL, { waitUntil: 'networkidle' });

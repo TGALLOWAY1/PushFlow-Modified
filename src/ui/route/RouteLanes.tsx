@@ -30,7 +30,7 @@ function Playhead({ axis, tempo, height, testId }: { axis: RouteAxis; tempo: num
     <div
       data-testid={testId}
       aria-hidden="true"
-      className="absolute top-0 w-px bg-[var(--text-primary)] pointer-events-none"
+      className="absolute top-0 w-px bg-[var(--gold)] pointer-events-none"
       style={{ left: Math.round(x), height }}
     />
   );
