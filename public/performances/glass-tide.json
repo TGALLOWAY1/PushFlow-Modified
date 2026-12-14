@@ -1,0 +1,294 @@
+{
+  "id": "glass-tide",
+  "title": "Glass Tide",
+  "style": "Melodic dubstep",
+  "bpm": 140,
+  "key": "A minor",
+  "bars": 80,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "name": "Verse",
+      "start": 8,
+      "end": 16
+    },
+    {
+      "name": "Build",
+      "start": 16,
+      "end": 24
+    },
+    {
+      "name": "Drop A",
+      "start": 24,
+      "end": 40
+    },
+    {
+      "name": "Breakdown",
+      "start": 40,
+      "end": 48
+    },
+    {
+      "name": "Build B",
+      "start": 48,
+      "end": 56
+    },
+    {
+      "name": "Drop B",
+      "start": 56,
+      "end": 72
+    },
+    {
+      "name": "Outro",
+      "start": 72,
+      "end": 80
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "glass-tide/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "glass-tide/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "glass-tide/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "glass-tide/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "glass-tide/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "glass-tide/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Bloom",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "glass-tide/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Grit",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "glass-tide/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Choir",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "glass-tide/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Prism",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "glass-tide/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 57,
+      "patchId": "glass-tide/fx"
+    }
+  ],
+  "features": [
+    {
+      "start": 28,
+      "end": 32,
+      "voice": "lead"
+    },
+    {
+      "start": 64,
+      "end": 68,
+      "voice": "lead"
+    }
+  ],
+  "grooveBars": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "hook": "Prism arches over F, C, G and A minor",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 24,
+      "end": 28,
+      "repeat": 28
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 8,
+      "end": 12,
+      "repeat": 40
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 24,
+      "end": 26,
+      "repeat": 26
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 24,
+      "end": 28,
+      "repeat": 28
+    }
+  ],
+  "variations": [
+    "The breakdown presents the solo against sustained sevenths.",
+    "Drop B lifts the lead an octave over the returning chord progression."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 4
+    },
+    {
+      "voice": "sub",
+      "bar": 8
+    },
+    {
+      "voice": "bass-a",
+      "bar": 24
+    },
+    {
+      "voice": "bass-b",
+      "bar": 24
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    5,
+    2,
+    6,
+    0
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}

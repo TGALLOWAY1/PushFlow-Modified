@@ -1,0 +1,283 @@
+{
+  "id": "ratchet",
+  "title": "Ratchet",
+  "style": "Riddim call and response",
+  "bpm": 146,
+  "key": "F minor",
+  "bars": 68,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 4
+    },
+    {
+      "name": "Verse",
+      "start": 4,
+      "end": 12
+    },
+    {
+      "name": "Build",
+      "start": 12,
+      "end": 20
+    },
+    {
+      "name": "Drop A",
+      "start": 20,
+      "end": 36
+    },
+    {
+      "name": "Breakdown",
+      "start": 36,
+      "end": 40
+    },
+    {
+      "name": "Build B",
+      "start": 40,
+      "end": 48
+    },
+    {
+      "name": "Drop B",
+      "start": 48,
+      "end": 64
+    },
+    {
+      "name": "Outro",
+      "start": 64,
+      "end": 68
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "ratchet/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "ratchet/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "ratchet/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "ratchet/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "ratchet/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "ratchet/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Clamp",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "ratchet/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Bark",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "ratchet/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Wire",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "ratchet/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Reed",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "ratchet/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 53,
+      "patchId": "ratchet/fx"
+    }
+  ],
+  "features": [],
+  "grooveBars": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "hook": "Three calls before the backbeat, two answers after",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 4,
+      "end": 8,
+      "repeat": 36
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 20,
+      "end": 22,
+      "repeat": 22
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    }
+  ],
+  "variations": [
+    "The bass voices trade places in the second bar.",
+    "In Drop B Clamp imitates Bark and the replies rise an octave."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 0
+    },
+    {
+      "voice": "sub",
+      "bar": 4
+    },
+    {
+      "voice": "bass-a",
+      "bar": 20
+    },
+    {
+      "voice": "bass-b",
+      "bar": 20
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    0,
+    0,
+    0,
+    6
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}

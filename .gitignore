@@ -32,3 +32,6 @@ Thumbs.db
 test-results/
 playwright-report/
 blob-report/
+
+# Reproducible performance packages, galleries, previews and evaluation reports
+/results/

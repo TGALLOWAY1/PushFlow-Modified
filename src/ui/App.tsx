@@ -9,6 +9,7 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastProvider } from './components/shared/Toast';
 
+const PerformanceGallery = lazy(() => import('./performance/PerformanceGallery'));
 const ProjectLibraryPage = lazy(() =>
   import('./pages/ProjectLibraryPage').then(m => ({ default: m.ProjectLibraryPage })),
 );
@@ -45,6 +46,7 @@ export function App() {
       <ToastProvider>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
+            <Route path="/performances/:songId?" element={<PerformanceGallery />} />
             {/* A project's pages: full-viewport app shell, no padding. The
                 shell loads the project and holds the transport they share. */}
             <Route path="/project/:id" element={
@@ -55,12 +57,7 @@ export function App() {
               <Route index element={<ProjectEditorPage />} />
               <Route path="route" element={<PerformanceRoutePage />} />
             </Route>
-            {/* Non-editor routes: scrollable page with padding */}
-            <Route path="/" element={
-              <div className="min-h-screen text-[var(--foreground)] p-6">
-                <ProjectLibraryPage />
-              </div>
-            } />
+            <Route path="/" element={<ProjectLibraryPage />} />
             <Route path="/optimizer-debug" element={
               <div className="min-h-screen text-[var(--foreground)] p-6">
                 <OptimizerDebugPage />

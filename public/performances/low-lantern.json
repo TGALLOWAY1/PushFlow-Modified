@@ -1,0 +1,283 @@
+{
+  "id": "low-lantern",
+  "title": "Low Lantern",
+  "style": "Sparse halftime",
+  "bpm": 138,
+  "key": "D minor",
+  "bars": 72,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "name": "Verse",
+      "start": 8,
+      "end": 16
+    },
+    {
+      "name": "Build",
+      "start": 16,
+      "end": 20
+    },
+    {
+      "name": "Drop A",
+      "start": 20,
+      "end": 36
+    },
+    {
+      "name": "Breakdown",
+      "start": 36,
+      "end": 44
+    },
+    {
+      "name": "Build B",
+      "start": 44,
+      "end": 48
+    },
+    {
+      "name": "Drop B",
+      "start": 48,
+      "end": 64
+    },
+    {
+      "name": "Outro",
+      "start": 64,
+      "end": 72
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "low-lantern/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "low-lantern/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "low-lantern/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "low-lantern/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "low-lantern/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "low-lantern/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Wane",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "low-lantern/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Echo",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "low-lantern/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Mist",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "low-lantern/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Bells",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "low-lantern/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 50,
+      "patchId": "low-lantern/fx"
+    }
+  ],
+  "features": [],
+  "grooveBars": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "hook": "Low swell with a single fifth in the gap",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 8,
+      "end": 12,
+      "repeat": 36
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 20,
+      "end": 22,
+      "repeat": 22
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    }
+  ],
+  "variations": [
+    "The bells echo the verse at the end of each eight bars.",
+    "Drop B delays the sub entrance in even measures and doubles the echo."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 4
+    },
+    {
+      "voice": "sub",
+      "bar": 8
+    },
+    {
+      "voice": "bass-a",
+      "bar": 20
+    },
+    {
+      "voice": "bass-b",
+      "bar": 20
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    0,
+    0,
+    5,
+    4
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}
