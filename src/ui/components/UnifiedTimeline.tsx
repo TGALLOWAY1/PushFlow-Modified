@@ -59,7 +59,7 @@ const LABELLED_PILL_MIN_WIDTH = 18;
  */
 function pillTextColor(background: string, opacity: number): string {
   try {
-    const seen = chroma.mix('#131313', background, opacity, 'rgb');
+    const seen = chroma.mix('#1b1c23', background, opacity, 'rgb');
     return chroma.contrast(seen, '#ffffff') >= chroma.contrast(seen, '#111827') ? '#ffffff' : '#111827';
   } catch {
     return '#ffffff';
@@ -626,7 +626,7 @@ export function UnifiedTimeline({ highlightedStreamIds, isVisible = true }: Unif
                     const handFiltered = !isRaw && !unplaced && (a.eventIndex ?? 0) >= 0 && !inHandsFilter(hand, state.handsFilter);
                     // Always use sound color for pill background; only override for unplayable
                     const pillBg = isUnplayable ? '#ef4444' : stream.color;
-                    const pillOpacity = isSelected ? 1 : handFiltered ? 0.25 : unplaced ? 0.9 : isRaw ? 0.5 : isUnplayable ? 0.6 : 0.85;
+                    const pillOpacity = isSelected ? 1 : handFiltered ? 0.25 : unplaced ? 0.9 : isRaw ? 0.5 : isUnplayable ? 0.6 : 0.96;
                     // Readable on any Sound colour; the L/R letter carries the hand.
                     // An outlined pill's text sits on the timeline itself.
                     const pillText = unplaced ? 'var(--text-primary)' : pillTextColor(pillBg, pillOpacity);
@@ -672,7 +672,7 @@ export function UnifiedTimeline({ highlightedStreamIds, isVisible = true }: Unif
                         data-hand-filtered={handFiltered ? 'true' : undefined}
                         data-selected={isSelected ? 'true' : undefined}
                         data-sound-selected={soundSelected ? 'true' : undefined}
-                        className={`absolute flex items-center justify-center rounded-sm transition-all cursor-pointer
+                        className={`absolute flex items-center justify-center rounded-[5px] transition-all cursor-pointer
                           ${isSelected ? 'z-20 ring-2 ring-yellow-400 scale-110' : 'z-10 hover:z-20 hover:scale-105'}`}
                         style={{
                           left: x,
@@ -763,8 +763,8 @@ function PlayheadLine({ minTime, totalDuration, zoom, height, scrollRef }: {
         top: TOTAL_HEADER_HEIGHT,
         height,
         width: 2,
-        backgroundColor: 'rgba(239, 68, 68, 0.8)',
-        boxShadow: '0 0 8px rgba(239, 68, 68, 0.5)',
+        backgroundColor: 'var(--gold)',
+        boxShadow: '0 0 8px #ffde4970',
       }}
     />
   );

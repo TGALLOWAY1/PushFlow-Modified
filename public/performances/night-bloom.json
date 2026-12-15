@@ -1,0 +1,289 @@
+{
+  "id": "night-bloom",
+  "title": "Night Bloom",
+  "style": "Atmospheric dubstep",
+  "bpm": 139,
+  "key": "Bb minor",
+  "bars": 96,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 16
+    },
+    {
+      "name": "Verse",
+      "start": 16,
+      "end": 24
+    },
+    {
+      "name": "Build",
+      "start": 24,
+      "end": 32
+    },
+    {
+      "name": "Drop A",
+      "start": 32,
+      "end": 48
+    },
+    {
+      "name": "Breakdown",
+      "start": 48,
+      "end": 60
+    },
+    {
+      "name": "Build B",
+      "start": 60,
+      "end": 68
+    },
+    {
+      "name": "Drop B",
+      "start": 68,
+      "end": 84
+    },
+    {
+      "name": "Outro",
+      "start": 84,
+      "end": 96
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "night-bloom/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "night-bloom/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "night-bloom/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "night-bloom/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "night-bloom/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "night-bloom/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Haze",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "night-bloom/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Pearl",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "night-bloom/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Cloud",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "night-bloom/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Halo",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "night-bloom/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 58,
+      "patchId": "night-bloom/fx"
+    }
+  ],
+  "features": [
+    {
+      "start": 40,
+      "end": 44,
+      "voice": "lead"
+    }
+  ],
+  "grooveBars": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "hook": "Two rising calls over a bed of strings",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 32,
+      "end": 36,
+      "repeat": 36
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 16,
+      "end": 20,
+      "repeat": 48
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 32,
+      "end": 34,
+      "repeat": 34
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 32,
+      "end": 36,
+      "repeat": 36
+    }
+  ],
+  "variations": [
+    "The intro grows from two-note voicings to wide sevenths and arpeggios.",
+    "Drop B layers fast hats and a new high answer above the sub."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 12
+    },
+    {
+      "voice": "sub",
+      "bar": 16
+    },
+    {
+      "voice": "bass-a",
+      "bar": 32
+    },
+    {
+      "voice": "bass-b",
+      "bar": 32
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    0,
+    5,
+    2,
+    4
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}

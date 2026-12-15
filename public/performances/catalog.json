@@ -1,0 +1,2967 @@
+[
+  {
+    "id": "low-lantern",
+    "title": "Low Lantern",
+    "style": "Sparse halftime",
+    "bpm": 138,
+    "key": "D minor",
+    "bars": 72,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "name": "Verse",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 44
+      },
+      {
+        "name": "Build B",
+        "start": 44,
+        "end": 48
+      },
+      {
+        "name": "Drop B",
+        "start": 48,
+        "end": 64
+      },
+      {
+        "name": "Outro",
+        "start": 64,
+        "end": 72
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "low-lantern/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "low-lantern/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "low-lantern/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "low-lantern/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "low-lantern/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "low-lantern/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Wane",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "low-lantern/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Echo",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "low-lantern/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Mist",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "low-lantern/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Bells",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "low-lantern/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 50,
+        "patchId": "low-lantern/fx"
+      }
+    ],
+    "features": [],
+    "grooveBars": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "hook": "Low swell with a single fifth in the gap",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 8,
+        "end": 12,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "The bells echo the verse at the end of each eight bars.",
+      "Drop B delays the sub entrance in even measures and doubles the echo."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 4
+      },
+      {
+        "voice": "sub",
+        "bar": 8
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      0,
+      5,
+      4
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "ratchet",
+    "title": "Ratchet",
+    "style": "Riddim call and response",
+    "bpm": 146,
+    "key": "F minor",
+    "bars": 68,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "name": "Verse",
+        "start": 4,
+        "end": 12
+      },
+      {
+        "name": "Build",
+        "start": 12,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 40
+      },
+      {
+        "name": "Build B",
+        "start": 40,
+        "end": 48
+      },
+      {
+        "name": "Drop B",
+        "start": 48,
+        "end": 64
+      },
+      {
+        "name": "Outro",
+        "start": 64,
+        "end": 68
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "ratchet/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "ratchet/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "ratchet/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "ratchet/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "ratchet/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "ratchet/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Clamp",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "ratchet/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Bark",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "ratchet/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Wire",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "ratchet/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Reed",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "ratchet/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 53,
+        "patchId": "ratchet/fx"
+      }
+    ],
+    "features": [],
+    "grooveBars": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "hook": "Three calls before the backbeat, two answers after",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 4,
+        "end": 8,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "The bass voices trade places in the second bar.",
+      "In Drop B Clamp imitates Bark and the replies rise an octave."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 0
+      },
+      {
+        "voice": "sub",
+        "bar": 4
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      0,
+      0,
+      6
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "glass-tide",
+    "title": "Glass Tide",
+    "style": "Melodic dubstep",
+    "bpm": 140,
+    "key": "A minor",
+    "bars": 80,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "name": "Verse",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 24
+      },
+      {
+        "name": "Drop A",
+        "start": 24,
+        "end": 40
+      },
+      {
+        "name": "Breakdown",
+        "start": 40,
+        "end": 48
+      },
+      {
+        "name": "Build B",
+        "start": 48,
+        "end": 56
+      },
+      {
+        "name": "Drop B",
+        "start": 56,
+        "end": 72
+      },
+      {
+        "name": "Outro",
+        "start": 72,
+        "end": 80
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "glass-tide/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "glass-tide/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "glass-tide/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "glass-tide/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "glass-tide/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "glass-tide/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Bloom",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "glass-tide/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Grit",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "glass-tide/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Choir",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "glass-tide/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Prism",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "glass-tide/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 57,
+        "patchId": "glass-tide/fx"
+      }
+    ],
+    "features": [
+      {
+        "start": 28,
+        "end": 32,
+        "voice": "lead"
+      },
+      {
+        "start": 64,
+        "end": 68,
+        "voice": "lead"
+      }
+    ],
+    "grooveBars": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "hook": "Prism arches over F, C, G and A minor",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 8,
+        "end": 12,
+        "repeat": 40
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 24,
+        "end": 26,
+        "repeat": 26
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      }
+    ],
+    "variations": [
+      "The breakdown presents the solo against sustained sevenths.",
+      "Drop B lifts the lead an octave over the returning chord progression."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 4
+      },
+      {
+        "voice": "sub",
+        "bar": 8
+      },
+      {
+        "voice": "bass-a",
+        "bar": 24
+      },
+      {
+        "voice": "bass-b",
+        "bar": 24
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      5,
+      2,
+      6,
+      0
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "stone-skips",
+    "title": "Stone Skips",
+    "style": "Percussive dubstep",
+    "bpm": 148,
+    "key": "E minor",
+    "bars": 72,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "name": "Verse",
+        "start": 4,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 44
+      },
+      {
+        "name": "Build B",
+        "start": 44,
+        "end": 48
+      },
+      {
+        "name": "Drop B",
+        "start": 48,
+        "end": 68
+      },
+      {
+        "name": "Outro",
+        "start": 68,
+        "end": 72
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "stone-skips/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "stone-skips/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "stone-skips/rim"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 45,
+        "patchId": "stone-skips/tom"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "stone-skips/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "stone-skips/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "stone-skips/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Hollow",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "stone-skips/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Knock",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "stone-skips/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Reverb",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "stone-skips/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Wood",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "stone-skips/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 52,
+        "patchId": "stone-skips/fx"
+      }
+    ],
+    "features": [],
+    "grooveBars": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "hook": "Rim and tom cross-rhythm answering the kick",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 4,
+        "end": 8,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Rim and tom cross-rhythm answering the kick",
+        "voice": "rim",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "Quiet snares fill the gaps around the backbeat.",
+      "Drop B moves the tom response ahead of beat three and ends with a four-bar coda."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 0
+      },
+      {
+        "voice": "sub",
+        "bar": 4
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      3,
+      0,
+      4
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "arc-weld",
+    "title": "Arc Weld",
+    "style": "Sustains and stabs",
+    "bpm": 142,
+    "key": "C minor",
+    "bars": 72,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "name": "Verse",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 24
+      },
+      {
+        "name": "Drop A",
+        "start": 24,
+        "end": 40
+      },
+      {
+        "name": "Breakdown",
+        "start": 40,
+        "end": 44
+      },
+      {
+        "name": "Build B",
+        "start": 44,
+        "end": 48
+      },
+      {
+        "name": "Drop B",
+        "start": 48,
+        "end": 64
+      },
+      {
+        "name": "Outro",
+        "start": 64,
+        "end": 72
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "arc-weld/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "arc-weld/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "arc-weld/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "arc-weld/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "arc-weld/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "arc-weld/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Bow",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "arc-weld/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Stab",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "arc-weld/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Brass",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "arc-weld/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Arc",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "arc-weld/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 48,
+        "patchId": "arc-weld/fx"
+      }
+    ],
+    "features": [
+      {
+        "start": 52,
+        "end": 56,
+        "voice": "lead"
+      }
+    ],
+    "grooveBars": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "hook": "Two sparks against a held fundamental",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 8,
+        "end": 12,
+        "repeat": 40
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 24,
+        "end": 26,
+        "repeat": 26
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      }
+    ],
+    "variations": [
+      "Stabs continue as Bow releases on bar four.",
+      "Drop B trades sustained tones for twin pulses under the Arc solo."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 4
+      },
+      {
+        "voice": "sub",
+        "bar": 8
+      },
+      {
+        "voice": "bass-a",
+        "bar": 24
+      },
+      {
+        "voice": "bass-b",
+        "bar": 24
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      0,
+      3,
+      5
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "slip-current",
+    "title": "Slip Current",
+    "style": "Syncopated bass",
+    "bpm": 144,
+    "key": "F# minor",
+    "bars": 76,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "name": "Verse",
+        "start": 4,
+        "end": 12
+      },
+      {
+        "name": "Build",
+        "start": 12,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 44
+      },
+      {
+        "name": "Build B",
+        "start": 44,
+        "end": 52
+      },
+      {
+        "name": "Drop B",
+        "start": 52,
+        "end": 68
+      },
+      {
+        "name": "Outro",
+        "start": 68,
+        "end": 76
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "slip-current/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "slip-current/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "slip-current/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "slip-current/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "slip-current/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "slip-current/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Pull",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "slip-current/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Push",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "slip-current/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Keys",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "slip-current/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Pluck",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "slip-current/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 54,
+        "patchId": "slip-current/fx"
+      }
+    ],
+    "features": [],
+    "grooveBars": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "hook": "Offbeat bass moves one sixteenth earlier on the answer",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 4,
+        "end": 8,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "Pluck occupies the spaces left by the bass line.",
+      "Drop B suspends the repeated offbeats for triplets."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 0
+      },
+      {
+        "voice": "sub",
+        "bar": 4
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      6,
+      3,
+      0
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "cut-vowels",
+    "title": "Cut Vowels",
+    "style": "Vocal chops",
+    "bpm": 145,
+    "key": "G minor",
+    "bars": 76,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "name": "Verse",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 48
+      },
+      {
+        "name": "Build B",
+        "start": 48,
+        "end": 56
+      },
+      {
+        "name": "Drop B",
+        "start": 56,
+        "end": 72
+      },
+      {
+        "name": "Outro",
+        "start": 72,
+        "end": 76
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "cut-vowels/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "cut-vowels/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "cut-vowels/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "cut-vowels/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "cut-vowels/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "cut-vowels/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Hum",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "cut-vowels/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Dub",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "cut-vowels/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Glass",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "cut-vowels/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Flute",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "cut-vowels/lead"
+      },
+      {
+        "id": "vox-ah",
+        "name": "Ah",
+        "role": "chop",
+        "family": "melodic",
+        "kind": "trigger",
+        "channel": 6,
+        "program": 53,
+        "pitch": 67,
+        "patchId": "cut-vowels/vox-ah"
+      },
+      {
+        "id": "vox-ee",
+        "name": "Ee",
+        "role": "chop",
+        "family": "melodic",
+        "kind": "trigger",
+        "channel": 7,
+        "program": 54,
+        "pitch": 70,
+        "patchId": "cut-vowels/vox-ee"
+      },
+      {
+        "id": "vox-oh",
+        "name": "Oh",
+        "role": "chop",
+        "family": "melodic",
+        "kind": "trigger",
+        "channel": 8,
+        "program": 52,
+        "pitch": 74,
+        "patchId": "cut-vowels/vox-oh"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 55,
+        "patchId": "cut-vowels/fx"
+      }
+    ],
+    "features": [
+      {
+        "start": 40,
+        "end": 44,
+        "voice": "lead"
+      }
+    ],
+    "grooveBars": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "hook": "Ah, ee and oh spell a staggered three-syllable hook",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 8,
+        "end": 12,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Ah, ee and oh spell a staggered three-syllable hook",
+        "voice": "vox-ah",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "Flute states the hook without the vocal triggers in the breakdown.",
+      "The final syllables stutter in Drop B."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 4
+      },
+      {
+        "voice": "sub",
+        "bar": 8
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      2,
+      5,
+      6
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "night-bloom",
+    "title": "Night Bloom",
+    "style": "Atmospheric dubstep",
+    "bpm": 139,
+    "key": "Bb minor",
+    "bars": 96,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 16
+      },
+      {
+        "name": "Verse",
+        "start": 16,
+        "end": 24
+      },
+      {
+        "name": "Build",
+        "start": 24,
+        "end": 32
+      },
+      {
+        "name": "Drop A",
+        "start": 32,
+        "end": 48
+      },
+      {
+        "name": "Breakdown",
+        "start": 48,
+        "end": 60
+      },
+      {
+        "name": "Build B",
+        "start": 60,
+        "end": 68
+      },
+      {
+        "name": "Drop B",
+        "start": 68,
+        "end": 84
+      },
+      {
+        "name": "Outro",
+        "start": 84,
+        "end": 96
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "night-bloom/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "night-bloom/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "night-bloom/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "night-bloom/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "night-bloom/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "night-bloom/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Haze",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "night-bloom/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Pearl",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "night-bloom/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Cloud",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "night-bloom/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Halo",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "night-bloom/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 58,
+        "patchId": "night-bloom/fx"
+      }
+    ],
+    "features": [
+      {
+        "start": 40,
+        "end": 44,
+        "voice": "lead"
+      }
+    ],
+    "grooveBars": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "hook": "Two rising calls over a bed of strings",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 32,
+        "end": 36,
+        "repeat": 36
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 16,
+        "end": 20,
+        "repeat": 48
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 32,
+        "end": 34,
+        "repeat": 34
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 32,
+        "end": 36,
+        "repeat": 36
+      }
+    ],
+    "variations": [
+      "The intro grows from two-note voicings to wide sevenths and arpeggios.",
+      "Drop B layers fast hats and a new high answer above the sub."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 12
+      },
+      {
+        "voice": "sub",
+        "bar": 16
+      },
+      {
+        "voice": "bass-a",
+        "bar": 32
+      },
+      {
+        "voice": "bass-b",
+        "bar": 32
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      5,
+      2,
+      4
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "fault-lines",
+    "title": "Fault Lines",
+    "style": "Drop variations",
+    "bpm": 150,
+    "key": "D# minor",
+    "bars": 80,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "name": "Verse",
+        "start": 4,
+        "end": 12
+      },
+      {
+        "name": "Build",
+        "start": 12,
+        "end": 20
+      },
+      {
+        "name": "Drop A",
+        "start": 20,
+        "end": 36
+      },
+      {
+        "name": "Breakdown",
+        "start": 36,
+        "end": 44
+      },
+      {
+        "name": "Build B",
+        "start": 44,
+        "end": 52
+      },
+      {
+        "name": "Drop B",
+        "start": 52,
+        "end": 76
+      },
+      {
+        "name": "Outro",
+        "start": 76,
+        "end": 80
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "fault-lines/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "fault-lines/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "fault-lines/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "fault-lines/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "fault-lines/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "fault-lines/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Bore",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "fault-lines/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Flint",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "fault-lines/bass-b"
+      },
+      {
+        "id": "bass-c",
+        "name": "Quake",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 10,
+        "program": 87,
+        "patchId": "fault-lines/bass-c"
+      },
+      {
+        "id": "chords",
+        "name": "Metal",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "fault-lines/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Laser",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "fault-lines/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 51,
+        "patchId": "fault-lines/fx"
+      }
+    ],
+    "features": [],
+    "grooveBars": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "hook": "Two short cuts followed by a pair of root attacks",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 4,
+        "end": 8,
+        "repeat": 36
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 20,
+        "end": 22,
+        "repeat": 22
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 20,
+        "end": 24,
+        "repeat": 24
+      }
+    ],
+    "variations": [
+      "Drop B alternates octave leaps, triplets, long tones, hockets, stutters and a reversed response.",
+      "The kick and backbeat keep their two-bar figure."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 0
+      },
+      {
+        "voice": "sub",
+        "bar": 4
+      },
+      {
+        "voice": "bass-a",
+        "bar": 20
+      },
+      {
+        "voice": "bass-b",
+        "bar": 20
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      0,
+      6,
+      3
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  },
+  {
+    "id": "relay",
+    "title": "Relay",
+    "style": "Drum and riff relay",
+    "bpm": 143,
+    "key": "B minor",
+    "bars": 80,
+    "sections": [
+      {
+        "name": "Intro",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "name": "Verse",
+        "start": 8,
+        "end": 16
+      },
+      {
+        "name": "Build",
+        "start": 16,
+        "end": 24
+      },
+      {
+        "name": "Drop A",
+        "start": 24,
+        "end": 40
+      },
+      {
+        "name": "Breakdown",
+        "start": 40,
+        "end": 48
+      },
+      {
+        "name": "Build B",
+        "start": 48,
+        "end": 56
+      },
+      {
+        "name": "Drop B",
+        "start": 56,
+        "end": 72
+      },
+      {
+        "name": "Outro",
+        "start": 72,
+        "end": 80
+      }
+    ],
+    "voices": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "role": "kick",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 36,
+        "patchId": "relay/kick"
+      },
+      {
+        "id": "snare",
+        "name": "Snare",
+        "role": "snare",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 38,
+        "patchId": "relay/snare"
+      },
+      {
+        "id": "rim",
+        "name": "Rim",
+        "role": "percussion",
+        "family": "drums",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 37,
+        "patchId": "relay/rim"
+      },
+      {
+        "id": "hat",
+        "name": "Hat",
+        "role": "hat",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 42,
+        "patchId": "relay/hat"
+      },
+      {
+        "id": "crash",
+        "name": "Crash",
+        "role": "crash",
+        "family": "cymbals",
+        "kind": "hit",
+        "channel": 9,
+        "pitch": 49,
+        "patchId": "relay/crash"
+      },
+      {
+        "id": "sub",
+        "name": "Sub",
+        "role": "sub",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 0,
+        "program": 38,
+        "patchId": "relay/sub"
+      },
+      {
+        "id": "bass-a",
+        "name": "Motor",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 1,
+        "program": 39,
+        "patchId": "relay/bass-a"
+      },
+      {
+        "id": "bass-b",
+        "name": "Rev",
+        "role": "bass",
+        "family": "bass",
+        "kind": "patch",
+        "channel": 2,
+        "program": 36,
+        "patchId": "relay/bass-b"
+      },
+      {
+        "id": "chords",
+        "name": "Neon",
+        "role": "chord",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 3,
+        "program": 89,
+        "patchId": "relay/chords"
+      },
+      {
+        "id": "lead",
+        "name": "Pulse",
+        "role": "lead",
+        "family": "melodic",
+        "kind": "patch",
+        "channel": 4,
+        "program": 81,
+        "patchId": "relay/lead"
+      },
+      {
+        "id": "fx",
+        "name": "Rise",
+        "role": "fx",
+        "family": "fx",
+        "kind": "trigger",
+        "channel": 5,
+        "program": 119,
+        "pitch": 59,
+        "patchId": "relay/fx"
+      }
+    ],
+    "features": [
+      {
+        "start": 28,
+        "end": 36,
+        "voice": "lead"
+      },
+      {
+        "start": 60,
+        "end": 68,
+        "voice": "lead"
+      }
+    ],
+    "grooveBars": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "hook": "Ascending broken triads with a held tonic at the turn",
+    "motifs": [
+      {
+        "name": "Bass call",
+        "voice": "bass-a",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      },
+      {
+        "name": "Verse tune",
+        "voice": "lead",
+        "start": 8,
+        "end": 12,
+        "repeat": 40
+      },
+      {
+        "name": "Halftime kick",
+        "voice": "kick",
+        "start": 24,
+        "end": 26,
+        "repeat": 26
+      },
+      {
+        "name": "Bass answer",
+        "voice": "bass-b",
+        "start": 24,
+        "end": 28,
+        "repeat": 28
+      }
+    ],
+    "variations": [
+      "Pulse takes eight bars in the middle of each drop.",
+      "The second four bars invert the opening arpeggio before the drum fill returns."
+    ],
+    "entrances": [
+      {
+        "voice": "hat",
+        "bar": 4
+      },
+      {
+        "voice": "sub",
+        "bar": 8
+      },
+      {
+        "voice": "bass-a",
+        "bar": 24
+      },
+      {
+        "voice": "bass-b",
+        "bar": 24
+      }
+    ],
+    "meter": [
+      4,
+      4
+    ],
+    "ppq": 960,
+    "barConvention": "zero-based, end exclusive",
+    "grooveAnchors": [
+      {
+        "voice": "kick",
+        "beat": 1
+      },
+      {
+        "voice": "snare",
+        "beat": 3
+      }
+    ],
+    "degreeRoots": [
+      0,
+      4,
+      5,
+      3
+    ],
+    "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+    "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+  }
+]

@@ -290,8 +290,8 @@ export function FingerAssignmentInput({
   const style: CSSProperties = {
     ...(hands.length === 1 ? fingerChipStyle(hands[0]) : { backgroundColor: 'rgba(100,100,100,0.1)' }),
     color: preference || suggestionLabel ? 'var(--text-primary)' : 'var(--text-tertiary)',
-    // The solver's suggestion is faint; the user's own preference is not.
-    opacity: preference ? 1 : suggestionLabel ? 0.5 : 1,
+    // At half opacity keep the hand-coloured edge, with a darker fill for legibility.
+    ...(suggestionLabel ? { backgroundColor: 'var(--bg-input)', opacity: 0.5 } : { opacity: 1 }),
   };
   const who = soundName ? ` for ${soundName}` : '';
   const state = preference

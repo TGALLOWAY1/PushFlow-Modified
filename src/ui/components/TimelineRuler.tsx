@@ -297,7 +297,7 @@ function PlayheadHandle({ minTime, maxTime, zoom }: { minTime: number; maxTime: 
       title="Drag to scrub"
     >
       <svg viewBox="0 0 12 10" className="w-3 h-2.5 block">
-        <path d="M0 0 H12 L6 10 Z" fill="rgba(239, 68, 68, 0.9)" />
+        <path d="M0 0 H12 L6 10 Z" fill="var(--gold)" />
       </svg>
     </div>
   );

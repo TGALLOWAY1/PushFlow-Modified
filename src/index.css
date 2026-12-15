@@ -49,43 +49,49 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* --- Backgrounds: neutral dark scale (M3-inspired) --- */
-  --bg-app: #131313;        /* Deep neutral — cinematic dark */
-  --bg-panel: #1c1b1b;      /* Panel surface — warm charcoal */
-  --bg-card: #201f1f;       /* Elevated card/section */
-  --bg-input: #0e0e0e;      /* Inset field — deepest surface */
-  --bg-hover: #2a2a2a;      /* Hover state on surfaces */
-  --bg-active: #353534;     /* Active/pressed state */
+  /* One palette for discovery, rehearsal, the editor and tool pages. */
+  color-scheme: dark;
+  --display: 'Space Grotesk', Inter, sans-serif;
+  --bg-app: #101115;
+  --bg-nav: #15161b;
+  --bg-panel: #1b1c23;
+  --bg-card: #27272e;
+  --bg-input: #131419;
+  --bg-hover: #353642;
+  --bg-active: #444552;
+  --bg-pad: #292a31;
+  --pad-sheen: linear-gradient(160deg, #ffffff09, transparent 80%);
+  --pad-depth: inset 0 1px 0 #ffffff10, inset 0 -2px 0 #0f102033, 0 1px 3px #0004;
 
-  /* --- Text hierarchy: warm off-white scale --- */
-  --text-primary: #e5e2e1;    /* Primary text — warm near-white */
-  --text-secondary: #c4c5d9;  /* Secondary/metadata — subtle lavender tint */
-  --text-tertiary: #8e90a2;   /* Labels, placeholders — muted but legible */
-  --text-warning: #ffb4ab;    /* Errors/conflicts — softer red */
+  --text-primary: #f8f8fb;
+  --text-secondary: #c8cad8;
+  --text-tertiary: #acafbe;
+  --text-quaternary: #9fa2b5;
+  --text-warning: #ffb4ab;
 
-  /* --- Accent: primary blue-lavender --- */
-  --accent-primary: #2e5bff;
-  --accent-primary-soft: #b8c3ff;   /* Light primary — text/icons on dark */
-  --accent-hover: #4a73ff;
-  --accent-muted: rgba(46, 91, 255, 0.10);
-  --accent-glow: rgba(184, 195, 255, 0.08);
-
-  /* --- Secondary: purple (M3 secondary) --- */
-  --accent-secondary: #d0bcff;       /* Light purple for text/badges */
-  --accent-secondary-strong: #571bc1; /* Saturated purple for containers */
-  --accent-secondary-muted: rgba(208, 188, 255, 0.12);
-
-  /* --- Tertiary: warm amber --- */
+  /* Yellow leads the eye to playback, primary actions and the active tab.
+     Lavender marks selections, links and optional controls. */
+  --gold: #ffde49;
+  --gold-hover: #ffed8c;
+  --on-gold: #191719;
+  --accent-primary: #b092f4;
+  --accent-primary-soft: #cfbaff;
+  --accent-hover: #c7b4ff;
+  --accent-muted: #b997ff24;
+  --accent-glow: #b997ff14;
+  --selected-fill: #4d3875;
+  --accent-secondary: var(--accent-primary-soft);
+  --accent-secondary-strong: var(--selected-fill);
+  --accent-secondary-muted: var(--accent-muted);
   --accent-tertiary: #ffb95f;
-  --accent-tertiary-strong: #996100;  /* Deep amber for containers */
-  --accent-tertiary-muted: rgba(255, 185, 95, 0.12);
+  --accent-tertiary-strong: #996100;
+  --accent-tertiary-muted: #ffb95f1f;
 
-  /* --- Borders: ultra-subtle structure --- */
-  --border-subtle: #252527;
-  --border-default: #2e2e32;
-  --border-strong: #434656;
-  --border-active: #b8c3ff;
-  --border-focus: #b8c3ff;
+  --border-subtle: #2d2e37;
+  --border-default: #3a3b45;
+  --border-strong: #565766;
+  --border-active: var(--accent-primary-soft);
+  --border-focus: var(--gold);
 
   /* --- Shadows (deeper, more cinematic) --- */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -94,9 +100,9 @@
   --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.35);
 
   /* --- Radii (more generous) --- */
-  --radius-sm: 4px;
+  --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
 
   /* --- Verdict status (FeasibilityBadge, moment verdicts) --- */
   --status-ok: #4ade80;
@@ -126,8 +132,8 @@
   /* --- Hands (fingerNotation, src/utils/fingerNotation.ts): the grid, timeline
          pills, Compare, finger chips and the inspector; always paired with
          the L or R letter --- */
-  --hand-left: #0088ff;
-  --hand-right: #ff4400;
+  --hand-left: #72bdff;
+  --hand-right: #ff9966;
 
   /* --- Push modes (PUSH_MODES, src/types/performanceRoute.ts): the
          Performance Route's mode strip, badge and pills; always paired with
@@ -207,9 +213,8 @@ body {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .glass-panel {
-  background: rgba(28, 27, 27, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(67, 70, 86, 0.15);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
 }
@@ -217,7 +222,7 @@ body {
 .glass-panel-strong {
   background: var(--bg-card);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(67, 70, 86, 0.2);
+  border: 1px solid var(--border-default);
   box-shadow: var(--shadow-md);
   border-radius: var(--radius-lg);
 }
@@ -228,9 +233,9 @@ body {
     var(--shadow-lg);
 }
 
-/* Primary blue glow */
+/* Selection glow */
 .glow-primary {
-  box-shadow: 0 0 15px rgba(46, 91, 255, 0.4);
+  box-shadow: 0 0 15px var(--accent-glow);
 }
 
 /* Secondary purple glow */
@@ -246,8 +251,8 @@ body {
 /* Glass panel with backdrop blur */
 .glass-panel-blur {
   backdrop-filter: blur(16px);
-  background: rgba(28, 27, 27, 0.7);
-  border: 1px solid rgba(67, 70, 86, 0.2);
+  background: #191a23cc;
+  border: 1px solid var(--border-default);
 }
 
 /* Inner button shadow (top edge highlight) */
@@ -266,11 +271,9 @@ body {
 
 /* Section headers */
 .section-header {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font: 700 15px/1.25 var(--display);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
 }
 
 /* Editable field affordance */
@@ -342,10 +345,7 @@ button, a, [role="button"], select, input,
 .pf-tab {
   position: relative;
   padding: 8px 12px;
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font: 600 13px/18px var(--display);
   color: var(--text-tertiary);
   transition: color 120ms ease;
   border-bottom: 2px solid transparent;
@@ -354,8 +354,8 @@ button, a, [role="button"], select, input,
   color: var(--text-secondary);
 }
 .pf-tab.active {
-  color: var(--accent-primary-soft);
-  border-bottom-color: var(--accent-primary-soft);
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -389,30 +389,30 @@ button, a, [role="button"], select, input,
 
 .pf-btn-subtle {
   background: var(--bg-card);
-  border: 1px solid rgba(67, 70, 86, 0.15);
+  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 .pf-btn-subtle:hover:not(:disabled) {
   background: var(--bg-hover);
-  border-color: rgba(67, 70, 86, 0.3);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
 .pf-btn-primary {
-  background: var(--accent-primary);
-  border: 1px solid rgba(184, 195, 255, 0.2);
-  color: #efefff;
+  background: var(--gold);
+  border: 1px solid transparent;
+  color: var(--on-gold);
+  font-weight: 700;
 }
 .pf-btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  box-shadow: 0 0 15px rgba(46, 91, 255, 0.3);
+  background: var(--gold-hover);
 }
 
 /* Disabled buttons keep their pointer events, so their tooltip shows and a
    click can't fall through to whatever is underneath (T31). The hover rules
    above skip them. */
 .pf-btn:disabled, .pf-btn[disabled] {
-  opacity: 0.35;
+  opacity: 0.48;
   cursor: not-allowed;
 }
 
@@ -422,7 +422,7 @@ button, a, [role="button"], select, input,
 
 .pf-input {
   background: var(--bg-input);
-  border: 1px solid rgba(67, 70, 86, 0.2);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   padding: 4px 8px;
@@ -441,7 +441,7 @@ button, a, [role="button"], select, input,
 /* Select styling */
 .pf-select {
   background: var(--bg-card);
-  border: 1px solid rgba(67, 70, 86, 0.15);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   padding: 3px 6px;
@@ -450,10 +450,14 @@ button, a, [role="button"], select, input,
   outline: none;
   transition: border-color 120ms ease, background-color 120ms ease;
   appearance: none;
+  padding-right: 23px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23cbcbd5' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
 }
 .pf-select:hover {
-  background: var(--bg-hover);
-  border-color: rgba(67, 70, 86, 0.3);
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 .pf-select:focus {
@@ -509,4 +513,185 @@ button, a, [role="button"], select, input,
 
 @media (prefers-reduced-motion: reduce) {
   .route-badge-flip { animation: none; }
+}
+
+:where(.pd-logo) {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font: 700 25px/1 var(--display);
+  color: white;
+  gap: 9px;
+  letter-spacing: -1.4px;
+}
+:where(.pd-logo) svg {
+  color: var(--gold);
+  width: 34px;
+  transform: skew(-10deg);
+}
+
+/* Project and performance route navigation share the gallery masthead. */
+.studio-nav {
+  background: var(--bg-nav);
+}
+.studio-nav .pd-logo {
+  font-size: 20px;
+  letter-spacing: -1px;
+  gap: 7px;
+  margin-right: 10px;
+}
+.studio-nav .pd-logo svg { width: 26px; }
+.editor-nav .pf-select {
+  min-height: 32px;
+  border-color: var(--border-default);
+}
+.editor-nav .pf-btn {
+  min-height: 32px;
+  padding-inline: 10px;
+}
+@media (max-width: 1439px) {
+  .studio-nav .pd-logo { font-size: 18px; margin-right: 0; gap: 6px; }
+  .editor-nav { gap: 6px; padding-inline: 10px; }
+  .editor-nav .pf-btn { padding-inline: 8px; }
+}
+@media (max-width: 1279px) {
+  .editor-nav { overflow-x: auto; }
+  .studio-nav .pd-logo { display: none; }
+}
+.editor-studio .glass-panel {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+.editor-studio .pf-tab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.editor-studio .pf-tab:not(.flex-1) { padding: 6px 10px; }
+@media (max-width: 1440px) {
+  .editor-studio .pf-tab svg { display: none; }
+}
+.pf-input.sound-search { padding-inline: 27px; }
+.editor-studio input[type="range"] { accent-color: var(--accent-primary-soft); }
+.studio-pad:hover:not(:focus-visible) { outline: 1px solid #ffffff70; outline-offset: 1px; }
+.project-feature {
+  background:
+    radial-gradient(ellipse at 81% 0%, #7547d6a6, transparent 58%),
+    linear-gradient(110deg, #191726 12%, #332563 76%, #1a1436);
+}
+.project-feature::before {
+  content: '';
+  position: absolute;
+  inset: -80% -12% -90% 25%;
+  transform: rotate(-24deg);
+  background: repeating-radial-gradient(ellipse farthest-side, transparent 0 7px, #d7bcff35 7px 8px);
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+.project-feature .pd-go { width: fit-content; }
+
+.moment-help {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+  padding: 8px;
+}
+.finger-guide {
+  text-align: center;
+  background: var(--bg-input);
+  padding: 14px 10px;
+  border-radius: var(--radius-lg);
+}
+.finger-guide svg {
+  margin: 12px auto;
+  max-width: 244px;
+  width: 100%;
+  font-family: var(--display);
+  font-weight: 700;
+  text-anchor: middle;
+}
+.finger-guide b { color: var(--text-primary); }
+.moment-keys {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+.moment-keys kbd {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  padding: 0 6px;
+  border-radius: 4px;
+  font: 600 12px/21px Inter, sans-serif;
+}
+.moment-keys kbd:last-child { margin-right: 4px; }
+@media (max-height: 900px) {
+  .finger-guide svg { max-width: 165px; margin-block: 4px; }
+  .moment-help p { font-size: 12px; line-height: 17px; }
+  .finger-guide { padding-block: 8px; }
+  .moment-help { padding: 2px; gap: 6px; }
+  .moment-keys { margin-top: 4px; }
+}
+
+/* The evaluation pages use a fluid version of the same eight-pad rack. */
+.tool-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: -24px -24px 24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.tool-panels {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(390px, 1.85fr) minmax(285px, 1.2fr);
+  max-width: 1430px;
+  margin: auto;
+  gap: 16px;
+  align-items: start;
+}
+.tool-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+.tool-panel select { border-radius: var(--radius-md); }
+.tool-grid {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  gap: 4px;
+}
+.tool-pad {
+  flex: 1 1 0%;
+  min-width: 0;
+  aspect-ratio: 1;
+  background-image: var(--pad-sheen);
+  box-shadow: var(--pad-depth);
+}
+@media (max-width: 1000px) {
+  .tool-panels { grid-template-columns: 1fr minmax(390px, 1.6fr); }
+  .tool-panel:last-child { grid-column: 1 / -1; }
+  .tool-header > span:last-child { display: none; }
+}
+@media (max-width: 740px) {
+  .tool-panels { grid-template-columns: 1fr; }
+  .tool-panel { padding: 10px; }
+  .tool-grid { padding: 4px; }
+  .tool-pad > span { font-size: 9px; }
+  .tool-pad > span.absolute.bottom-0 { display: none; }
 }

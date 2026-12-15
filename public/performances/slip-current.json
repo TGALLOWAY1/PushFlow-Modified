@@ -1,0 +1,283 @@
+{
+  "id": "slip-current",
+  "title": "Slip Current",
+  "style": "Syncopated bass",
+  "bpm": 144,
+  "key": "F# minor",
+  "bars": 76,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 4
+    },
+    {
+      "name": "Verse",
+      "start": 4,
+      "end": 12
+    },
+    {
+      "name": "Build",
+      "start": 12,
+      "end": 20
+    },
+    {
+      "name": "Drop A",
+      "start": 20,
+      "end": 36
+    },
+    {
+      "name": "Breakdown",
+      "start": 36,
+      "end": 44
+    },
+    {
+      "name": "Build B",
+      "start": 44,
+      "end": 52
+    },
+    {
+      "name": "Drop B",
+      "start": 52,
+      "end": 68
+    },
+    {
+      "name": "Outro",
+      "start": 68,
+      "end": 76
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "slip-current/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "slip-current/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "slip-current/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "slip-current/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "slip-current/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "slip-current/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Pull",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "slip-current/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Push",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "slip-current/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Keys",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "slip-current/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Pluck",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "slip-current/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 54,
+      "patchId": "slip-current/fx"
+    }
+  ],
+  "features": [],
+  "grooveBars": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+  ],
+  "hook": "Offbeat bass moves one sixteenth earlier on the answer",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 4,
+      "end": 8,
+      "repeat": 36
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 20,
+      "end": 22,
+      "repeat": 22
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 20,
+      "end": 24,
+      "repeat": 24
+    }
+  ],
+  "variations": [
+    "Pluck occupies the spaces left by the bass line.",
+    "Drop B suspends the repeated offbeats for triplets."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 0
+    },
+    {
+      "voice": "sub",
+      "bar": 4
+    },
+    {
+      "voice": "bass-a",
+      "bar": 20
+    },
+    {
+      "voice": "bass-b",
+      "bar": 20
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    0,
+    6,
+    3,
+    0
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}

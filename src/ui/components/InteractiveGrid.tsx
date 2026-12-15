@@ -17,6 +17,7 @@
 
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import chroma from 'chroma-js';
+import { padInk } from './padInk';
 import { Ban, Lock, VolumeX } from 'lucide-react';
 import { useProject } from '../state/ProjectContext';
 import { getDisplayedLayout, isPadLocked, placementBlockedByLock, type SoundStream } from '../state/projectState';
@@ -757,15 +758,14 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
       const prevColor = isPrev ? handColor(prevStrike?.hand) ?? HAND_COLORS.Unplayable : null;
 
       // Determine colors
-      let bgColor = 'var(--bg-panel)';
+      let bgColor = 'var(--bg-pad)';
       let borderColor = 'var(--border-subtle)';
       let textColor = 'var(--text-tertiary)';
       let glowColor: string | null = null;
       let isGlowActive = false;
+      const useHandColors = gridLabels?.showHandColors && summary && summary.hitCount > 0;
 
       if (voice) {
-        const useHandColors = gridLabels?.showHandColors && summary && summary.hitCount > 0;
-
         if (useHandColors) {
           // Hand-color mode: pad background is based on which hand plays this pad
           const hands = [...summary.hands];
@@ -793,7 +793,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
         } else {
           // Default mode: voice color as pad background
           if (voice.color) {
-            bgColor = safeColorAlpha(voice.color, 0.25, voice.color);
+            bgColor = voice.color;
           }
 
           if (summary && summary.hitCount > 0) {
@@ -823,6 +823,9 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
         }
       }
 
+      // Keep the stored Sound colour intact and choose ink for its luminance.
+      if (!useHandColors && voice?.color) textColor = padInk(voice.color);
+
       // Finger display
       const fingerList = summary ? [...summary.fingers].slice(0, 2) : [];
 
@@ -841,7 +844,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
           : isInspected && nowColor
             ? `0 0 12px ${nowColor}`
             : isGlowActive
-              ? `inset 0 0 8px ${tint(displayGlowColor, 30)}`
+              ? `inset 0 1px 0 #ffffff26`
               : 'none';
       // A struck pad's name gives a line to its finger badge.
       const hasMomentBadge = voice !== undefined && (isNow || isNext);
@@ -855,7 +858,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
           aria-label={`${spokenPadPosition(row, col)}, ${voice ? voice.name : 'empty'}`}
           className={`
             group relative flex flex-col items-center justify-center flex-shrink-0
-            rounded-lg text-[11px] font-mono leading-tight
+            studio-pad rounded-md text-[11px] font-semibold leading-tight
             border transition-[transform,box-shadow,background-color,border-color,filter] duration-100 select-none outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400
             ${isInspected ? 'z-10 scale-105 brightness-110' : ''}
             ${isBlinking ? 'z-10 scale-110 brightness-200 bg-[var(--bg-card)]' : ''}
@@ -872,12 +875,9 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
           style={{
             width: padSize,
             height: padSize,
-            // A struck pad keeps its Sound's colour, a little stronger while inspected.
-            backgroundColor: isActivePlaying
-              ? 'var(--bg-card)'
-              : isInspected && voice?.color && !gridLabels?.showHandColors
-                ? safeColorAlpha(voice.color, 0.45, voice.color)
-                : bgColor,
+            // Rings and depth show selection without replacing the Sound colour.
+            backgroundColor: bgColor,
+            backgroundImage: 'var(--pad-sheen)',
             borderColor: isDragOver ? '#3b82f6' : borderColor,
             color: textColor,
             // Rings are part of this one box-shadow, so no state's glow can
@@ -887,6 +887,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
               nowColor ? `0 0 0 2px ${nowColor}` : '',
               ...padRings({ isImpossible, isInstanceHighlighted, isDragOver, isDragSource, isPadSelected, isSoundSelected }),
               boxGlow,
+              'var(--pad-depth)',
             ].filter(v => v && v !== 'none').join(', ') || 'none',
           }}
           onClick={e => handlePadClick(row, col, e)}
@@ -1009,7 +1010,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
                 {(gridLabels?.showSoundNames ?? true) && (
                   <span
                     data-testid="pad-label"
-                    className="block w-full px-0.5 text-center text-[11px] font-semibold text-white/95 leading-[13px] overflow-hidden [overflow-wrap:anywhere]"
+                    className="block w-full px-0.5 text-center text-[11px] font-bold leading-[13px] overflow-hidden [overflow-wrap:anywhere]"
                     style={{ display: '-webkit-box', WebkitLineClamp: hasMomentBadge ? 1 : nameLines, WebkitBoxOrient: 'vertical' }}
                   >
                     {/* A short label the user gave it, else its name trimmed to fit (T17) */}
@@ -1026,13 +1027,13 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
                 )}
                 {/* Note label — the pad's Ableton Drum Rack note, by position (e.g. C1, C#1) */}
                 {gridLabels?.showNoteLabels && showSecondaryLabels && (
-                  <span className="block text-[11px] font-mono text-cyan-300/80 leading-none mt-0.5">
+                  <span className="block text-[11px] font-mono leading-none mt-0.5">
                     {midiNoteToName(padDrumRackNote(row, col))}
                   </span>
                 )}
                 {/* Position label */}
                 {gridLabels?.showPositionLabels && showSecondaryLabels && (
-                  <span className="block text-[11px] text-gray-400 leading-none mt-0.5">
+                  <span className="block text-[11px] leading-none mt-0.5">
                     {row + 1}·{col + 1}
                   </span>
                 )}
@@ -1046,7 +1047,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
                 {/* Lock glyph, in the corner outside the name area */}
                 {isLocked && (
                   <span
-                    className="absolute top-0.5 left-0.5 w-3 h-3 flex items-center justify-center text-amber-400 pointer-events-none"
+                    className="absolute top-0.5 left-0.5 w-3 h-3 flex items-center justify-center pointer-events-none"
                     title="Locked · Unlock to move"
                     aria-label="Locked · Unlock to move"
                     data-testid="pad-lock"
@@ -1059,12 +1060,12 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
                 {(isExcluded || soundSilent) && (
                   <span className="absolute bottom-0.5 right-0.5 flex items-center gap-px pointer-events-none">
                     {isExcluded && (
-                      <span data-testid="pad-excluded" className="w-3 h-3 flex items-center justify-center text-[var(--text-secondary)]" aria-label="Excluded from analysis">
+                      <span data-testid="pad-excluded" className="w-3 h-3 flex items-center justify-center" aria-label="Excluded from analysis">
                         <Ban size={9} strokeWidth={2.5} aria-hidden="true" />
                       </span>
                     )}
                     {soundSilent && (
-                      <span data-testid="pad-silent" className="w-3 h-3 flex items-center justify-center text-[var(--text-secondary)]" aria-label={silentLabel(soundSilent)}>
+                      <span data-testid="pad-silent" className="w-3 h-3 flex items-center justify-center" aria-label={silentLabel(soundSilent)}>
                         <VolumeX size={9} strokeWidth={2.5} aria-hidden="true" />
                       </span>
                     )}
@@ -1088,7 +1089,7 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
                 )}
             </>
           ) : showSecondaryLabels && (gridLabels?.showNoteLabels || gridLabels?.showPositionLabels) ? (
-            <span className="text-[11px] leading-none text-gray-500">
+            <span className="text-[11px] leading-none text-text-tertiary">
               {gridLabels?.showNoteLabels ? midiNoteToName(padDrumRackNote(row, col)) : `${row + 1}·${col + 1}`}
             </span>
           ) : null}
@@ -1130,8 +1131,8 @@ export function InteractiveGrid({ assignments, layoutOverride, momentView = 'now
       {/* Hardware frame, fitted to the matrix (no invisible blur layers). */}
       <div
         data-testid="grid-frame"
-        className="flex-shrink-0 rounded-[1.25rem] border border-[rgba(67,70,86,0.25)] bg-[#0e0e0e]"
-        style={{ padding: FRAME_INSET - 1, boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.4), var(--shadow-xl)' }}
+        className="flex-shrink-0 rounded-[1.25rem] border border-[var(--border-default)] bg-[var(--bg-input)]"
+        style={{ padding: FRAME_INSET - 1, boxShadow: 'inset 0 1px 4px #0009, 0 1px #ffffff0d' }}
       >
       <div className="relative" style={{ width: matrixWidth }}>
         {(transitionPaths.length > 0 || debuggerPaths.length > 0) && (

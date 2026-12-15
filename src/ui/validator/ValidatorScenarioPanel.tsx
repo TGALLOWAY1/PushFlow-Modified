@@ -26,7 +26,7 @@ export function ValidatorScenarioPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider">
+      <h2 className="section-header">
         Scenario
       </h2>
 
@@ -34,7 +34,7 @@ export function ValidatorScenarioPanel({
       <select
         value={selectedId}
         onChange={e => onSelect(e.target.value)}
-        className="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-blue-500"
+        className="w-full bg-bg-card border border-border-strong rounded px-3 py-2 text-sm text-text-primary focus:outline-none focus:border-accent-primary-soft"
       >
         {scenarios.map(s => (
           <option key={s.id} value={s.id}>
@@ -45,7 +45,7 @@ export function ValidatorScenarioPanel({
 
       {/* Description */}
       {selected && (
-        <div className="text-xs text-gray-400 leading-relaxed">
+        <div className="text-xs text-text-secondary leading-relaxed">
           {selected.description}
         </div>
       )}
@@ -56,13 +56,13 @@ export function ValidatorScenarioPanel({
           {selected.constraintIds.map(c => (
             <span
               key={c}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30"
+              className="text-pf-micro px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30"
             >
               {c}
             </span>
           ))}
           <span
-            className={`text-[10px] px-2 py-0.5 rounded-full border ${
+            className={`text-pf-micro px-2 py-0.5 rounded-full border ${
               selected.expectedInitialStatus === 'violation'
                 ? 'bg-red-500/20 text-red-300 border-red-500/30'
                 : 'bg-green-500/20 text-green-300 border-green-500/30'
@@ -75,7 +75,7 @@ export function ValidatorScenarioPanel({
 
       {/* Fix hint */}
       {selected?.fixHint && (
-        <div className="text-[10px] text-amber-400/80 bg-amber-500/10 border border-amber-500/20 rounded px-2 py-1.5 leading-relaxed">
+        <div className="text-pf-micro text-amber-400/80 bg-amber-500/10 border border-amber-500/20 rounded px-2 py-1.5 leading-relaxed">
           {selected.fixHint}
         </div>
       )}
@@ -84,7 +84,7 @@ export function ValidatorScenarioPanel({
       {isDirty && (
         <button
           onClick={onReset}
-          className="w-full bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs px-3 py-2 rounded transition-colors"
+          className="w-full bg-bg-hover hover:bg-bg-active text-text-secondary text-xs px-3 py-2 rounded transition-colors"
         >
           Reset to Original
         </button>

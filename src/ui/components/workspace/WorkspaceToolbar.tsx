@@ -20,7 +20,8 @@ import { useViewSettings } from '../../state/viewSettings';
 import { DisabledReason, useDisabledReason } from '../shared/DisabledReason';
 import { Popover } from '../shared/Overlay';
 import { useToast } from '../shared/Toast';
-import { Loader2, MoreHorizontal, Route as RouteIcon } from 'lucide-react';
+import { Brand } from '../shared/Brand';
+import { Sparkles, Undo2, Redo2, Loader2, MoreHorizontal, Route as RouteIcon } from 'lucide-react';
 import { LeaveProjectButton } from './LeaveProjectButton';
 import { type GenerationRunRecord } from '../../state/projectState';
 import {
@@ -131,7 +132,8 @@ export function WorkspaceToolbar({
   };
 
   return (
-    <div className="flex items-center gap-2 px-4 py-2 border-b border-[rgba(67,70,86,0.1)] bg-[var(--bg-app)] flex-shrink-0">
+    <div className="studio-nav editor-nav flex items-center gap-2 px-4 py-2 border-b border-[var(--border-subtle)] flex-shrink-0">
+      <Brand />
       {/* Library back; asks first while unkept candidates exist (S3.3) */}
       <LeaveProjectButton onLeave={onNavigateLibrary} />
 
@@ -157,7 +159,7 @@ export function WorkspaceToolbar({
         ) : (
           <span
             data-testid="project-title"
-            className="block text-pf-base font-semibold text-[var(--text-primary)] truncate editable-field hover:text-white transition-colors cursor-pointer"
+            className="block font-headline text-pf-lg font-bold tracking-tight text-[var(--text-primary)] truncate editable-field hover:text-white transition-colors cursor-pointer"
             onClick={startRename}
             title="Click to rename"
           >
@@ -259,7 +261,7 @@ export function WorkspaceToolbar({
           aria-label={undoLabel ? `Undo: ${undoLabel}` : 'Undo'}
           title={undoLabel ? `Undo: ${undoLabel} (Ctrl+Z)` : 'Nothing to undo'}
         >
-          Undo
+          <Undo2 size={16} aria-hidden="true" />
         </button>
         <button
           className="pf-btn pf-btn-subtle text-pf-sm"
@@ -269,7 +271,7 @@ export function WorkspaceToolbar({
           aria-label={redoLabel ? `Redo: ${redoLabel}` : 'Redo'}
           title={redoLabel ? `Redo: ${redoLabel} (Ctrl+Y)` : 'Nothing to redo'}
         >
-          Redo
+          <Redo2 size={16} aria-hidden="true" />
         </button>
       </div>
 
@@ -356,7 +358,7 @@ export function WorkspaceToolbar({
               : 'Generate optimized layouts'
             : generateDisabledReason ?? undefined}
         >
-          {generateLabel}
+          <Sparkles size={14} aria-hidden="true" />{generateLabel}
         </button>
         <DisabledReason id={generateReason.id} reason={canGenerate ? null : generateDisabledReason} className="whitespace-nowrap" />
       </div>
@@ -378,7 +380,7 @@ export function WorkspaceToolbar({
         data-testid="toolbar-compare"
         className={`pf-btn text-pf-sm ${
           compareCount >= 2
-            ? 'bg-purple-600 hover:bg-purple-500 text-white border border-purple-500/30'
+            ? 'bg-[var(--selected-fill)] hover:bg-bg-hover text-white border border-accent-primary'
             : 'pf-btn-subtle opacity-50 cursor-not-allowed'
         }`}
         onClick={onCompare}

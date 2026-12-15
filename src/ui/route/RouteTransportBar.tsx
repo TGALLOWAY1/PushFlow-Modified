@@ -87,10 +87,10 @@ export function RouteTransportBar({ onOpenShortcuts }: { onOpenShortcuts: () => 
           className={`${BUTTON} w-[5.5rem] justify-center ${
             state.isPlaying
               ? 'bg-amber-500 text-amber-950 border-amber-400'
-              : 'bg-emerald-700 text-white border-emerald-600 hover:bg-emerald-800'
+              : 'pf-btn-primary'
           }`}
         >
-          {state.isPlaying ? <Square size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+          {state.isPlaying ? <Square size={13} aria-hidden="true" /> : <Play fill="currentColor" size={13} aria-hidden="true" />}
           {state.isPlaying ? 'Stop' : 'Play'}
         </button>
         <span data-testid="route-state-word" className="text-pf-micro font-semibold tracking-wider text-[var(--text-tertiary)] w-[5.5rem]">

@@ -108,17 +108,17 @@ export function PresetLibraryPanel({
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="px-3 py-2 border-b border-gray-700/50">
+      <div className="px-3 py-2 border-b border-border-default/50">
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-xs font-semibold text-gray-300">Composer Presets</span>
-          <span className="text-[10px] text-gray-500">{presets.length}</span>
+          <span className="text-xs font-semibold text-text-secondary">Composer Presets</span>
+          <span className="text-[10px] text-text-tertiary">{presets.length}</span>
         </div>
         <input
           type="text"
           placeholder="Search presets..."
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          className="w-full px-2 py-1 text-xs bg-gray-800 border border-gray-700 rounded text-gray-300 placeholder-gray-600"
+          className="w-full px-2 py-1 text-xs bg-bg-card border border-border-default rounded text-text-secondary placeholder-gray-600"
         />
       </div>
 
@@ -126,10 +126,10 @@ export function PresetLibraryPanel({
       <div className="flex-1 overflow-y-auto px-2 py-2 space-y-2">
         {filteredPresets.length === 0 ? (
           <div className="text-center py-8">
-            <div className="text-xs text-gray-500 mb-1">
+            <div className="text-xs text-text-tertiary mb-1">
               {searchQuery ? 'No matching presets' : 'No presets yet'}
             </div>
-            <div className="text-[10px] text-gray-600">
+            <div className="text-[10px] text-text-tertiary">
               {searchQuery
                 ? 'Try a different search'
                 : 'Use "Save Preset" in the Composer to create one'}
@@ -156,8 +156,8 @@ export function PresetLibraryPanel({
 
       {/* Placed Instances Section */}
       {placedInstances.length > 0 && (
-        <div className="border-t border-gray-700/50 px-3 py-2">
-          <div className="text-[10px] text-gray-500 font-medium mb-1.5">
+        <div className="border-t border-border-default/50 px-3 py-2">
+          <div className="text-[10px] text-text-tertiary font-medium mb-1.5">
             Placed ({placedInstances.length})
           </div>
           <div className="space-y-1">
@@ -167,7 +167,7 @@ export function PresetLibraryPanel({
                 className={`w-full text-left px-2 py-1 rounded text-[10px] transition-colors ${
                   selectedInstanceId === inst.id
                     ? 'bg-violet-900/30 text-violet-300 border border-violet-500/30'
-                    : 'bg-gray-800/30 text-gray-400 border border-transparent hover:border-gray-700'
+                    : 'bg-bg-card/30 text-text-secondary border border-transparent hover:border-border-default'
                 }`}
                 onClick={() => {
                   onSelectInstance?.(selectedInstanceId === inst.id ? null : inst.id);
@@ -175,7 +175,7 @@ export function PresetLibraryPanel({
                 }}
               >
                 <span className="truncate">{inst.presetName}</span>
-                <span className="text-gray-600 ml-1">
+                <span className="text-text-tertiary ml-1">
                   ({inst.anchorRow},{inst.anchorCol})
                   {inst.isMirrored && ' mirrored'}
                 </span>
@@ -186,8 +186,8 @@ export function PresetLibraryPanel({
       )}
 
       {/* Footer hint */}
-      <div className="px-3 py-1.5 border-t border-gray-700/30">
-        <div className="text-[10px] text-gray-600">
+      <div className="px-3 py-1.5 border-t border-border-default/30">
+        <div className="text-[10px] text-text-tertiary">
           Drag a preset onto the grid to place it
         </div>
       </div>

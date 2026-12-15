@@ -1,0 +1,289 @@
+{
+  "id": "arc-weld",
+  "title": "Arc Weld",
+  "style": "Sustains and stabs",
+  "bpm": 142,
+  "key": "C minor",
+  "bars": 72,
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "name": "Verse",
+      "start": 8,
+      "end": 16
+    },
+    {
+      "name": "Build",
+      "start": 16,
+      "end": 24
+    },
+    {
+      "name": "Drop A",
+      "start": 24,
+      "end": 40
+    },
+    {
+      "name": "Breakdown",
+      "start": 40,
+      "end": 44
+    },
+    {
+      "name": "Build B",
+      "start": 44,
+      "end": 48
+    },
+    {
+      "name": "Drop B",
+      "start": 48,
+      "end": 64
+    },
+    {
+      "name": "Outro",
+      "start": 64,
+      "end": 72
+    }
+  ],
+  "voices": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "role": "kick",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 36,
+      "patchId": "arc-weld/kick"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "role": "snare",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 38,
+      "patchId": "arc-weld/snare"
+    },
+    {
+      "id": "rim",
+      "name": "Rim",
+      "role": "percussion",
+      "family": "drums",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 37,
+      "patchId": "arc-weld/rim"
+    },
+    {
+      "id": "hat",
+      "name": "Hat",
+      "role": "hat",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 42,
+      "patchId": "arc-weld/hat"
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "role": "crash",
+      "family": "cymbals",
+      "kind": "hit",
+      "channel": 9,
+      "pitch": 49,
+      "patchId": "arc-weld/crash"
+    },
+    {
+      "id": "sub",
+      "name": "Sub",
+      "role": "sub",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 0,
+      "program": 38,
+      "patchId": "arc-weld/sub"
+    },
+    {
+      "id": "bass-a",
+      "name": "Bow",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 1,
+      "program": 39,
+      "patchId": "arc-weld/bass-a"
+    },
+    {
+      "id": "bass-b",
+      "name": "Stab",
+      "role": "bass",
+      "family": "bass",
+      "kind": "patch",
+      "channel": 2,
+      "program": 36,
+      "patchId": "arc-weld/bass-b"
+    },
+    {
+      "id": "chords",
+      "name": "Brass",
+      "role": "chord",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 3,
+      "program": 89,
+      "patchId": "arc-weld/chords"
+    },
+    {
+      "id": "lead",
+      "name": "Arc",
+      "role": "lead",
+      "family": "melodic",
+      "kind": "patch",
+      "channel": 4,
+      "program": 81,
+      "patchId": "arc-weld/lead"
+    },
+    {
+      "id": "fx",
+      "name": "Rise",
+      "role": "fx",
+      "family": "fx",
+      "kind": "trigger",
+      "channel": 5,
+      "program": 119,
+      "pitch": 48,
+      "patchId": "arc-weld/fx"
+    }
+  ],
+  "features": [
+    {
+      "start": 52,
+      "end": 56,
+      "voice": "lead"
+    }
+  ],
+  "grooveBars": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "hook": "Two sparks against a held fundamental",
+  "motifs": [
+    {
+      "name": "Bass call",
+      "voice": "bass-a",
+      "start": 24,
+      "end": 28,
+      "repeat": 28
+    },
+    {
+      "name": "Verse tune",
+      "voice": "lead",
+      "start": 8,
+      "end": 12,
+      "repeat": 40
+    },
+    {
+      "name": "Halftime kick",
+      "voice": "kick",
+      "start": 24,
+      "end": 26,
+      "repeat": 26
+    },
+    {
+      "name": "Bass answer",
+      "voice": "bass-b",
+      "start": 24,
+      "end": 28,
+      "repeat": 28
+    }
+  ],
+  "variations": [
+    "Stabs continue as Bow releases on bar four.",
+    "Drop B trades sustained tones for twin pulses under the Arc solo."
+  ],
+  "entrances": [
+    {
+      "voice": "hat",
+      "bar": 4
+    },
+    {
+      "voice": "sub",
+      "bar": 8
+    },
+    {
+      "voice": "bass-a",
+      "bar": 24
+    },
+    {
+      "voice": "bass-b",
+      "bar": 24
+    }
+  ],
+  "meter": [
+    4,
+    4
+  ],
+  "ppq": 960,
+  "barConvention": "zero-based, end exclusive",
+  "grooveAnchors": [
+    {
+      "voice": "kick",
+      "beat": 1
+    },
+    {
+      "voice": "snare",
+      "beat": 3
+    }
+  ],
+  "degreeRoots": [
+    0,
+    0,
+    3,
+    5
+  ],
+  "degreeConvention": "zero-based natural minor, final bar resolves to tonic",
+  "soundSource": "Named roles and General MIDI substitutes only. Trigger names describe intended one-shots."
+}

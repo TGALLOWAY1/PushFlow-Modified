@@ -19,7 +19,7 @@
 
 import { useState, useCallback, useRef, useEffect, useLayoutEffect, useReducer, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-react';
+import { Waves, ListMusic, Library, BarChart3, LayoutGrid, ChevronDown, ChevronUp, Maximize2 } from 'lucide-react';
 import { useProject } from '../../state/ProjectContext';
 import { useAutoAnalysis } from '../../hooks/useAutoAnalysis';
 import { useIdentityMatchingNotice } from '../../hooks/useIdentityMatchingNotice';
@@ -711,7 +711,7 @@ export function PerformanceWorkspace() {
 
   return (
     <EventsNavigationProvider value={eventsNavigation}>
-    <div className="h-full flex flex-col bg-[var(--bg-app)] overflow-hidden">
+    <div className="editor-studio h-full flex flex-col bg-[var(--bg-app)] overflow-hidden">
       {/* ─── Top Toolbar ──────────────────────────────────────── */}
       <WorkspaceToolbar
         onNavigateLibrary={() => { saveNow(); navigate('/'); }}
@@ -770,19 +770,19 @@ export function PerformanceWorkspace() {
                   className={`pf-tab flex-1 text-center ${leftTab === 'sounds' ? 'active' : ''}`}
                   onClick={() => setLeftTab('sounds')}
                 >
-                  Sounds
+                  <Waves size={15} aria-hidden="true" /> Sounds
                 </button>
                 <button
                   className={`pf-tab flex-1 text-center ${leftTab === 'events' ? 'active' : ''}`}
                   onClick={() => setLeftTab('events')}
                 >
-                  Events
+                  <ListMusic size={15} aria-hidden="true" /> Events
                 </button>
                 <button
                   className={`pf-tab flex-1 text-center ${leftTab === 'presets' ? 'active' : ''}`}
                   onClick={() => setLeftTab('presets')}
                 >
-                  Presets
+                  <Library size={15} aria-hidden="true" /> Presets
                 </button>
                 <button
                   className="w-7 h-7 flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors text-pf-xs flex-shrink-0 rounded-pf-sm"
@@ -1007,13 +1007,13 @@ export function PerformanceWorkspace() {
                   className={`pf-tab flex-1 text-center ${rightTab === 'costs' ? 'active' : ''}`}
                   onClick={() => setRightTab('costs')}
                 >
-                  Costs
+                  <BarChart3 size={15} aria-hidden="true" /> Costs
                 </button>
                 <button
                   className={`pf-tab flex-1 text-center ${rightTab === 'layouts' ? 'active' : ''}`}
                   onClick={() => setRightTab('layouts')}
                 >
-                  Layouts
+                  <LayoutGrid size={15} aria-hidden="true" /> Layouts
                 </button>
                 <button
                   className="w-7 h-7 flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors text-pf-xs flex-shrink-0 rounded-pf-sm"

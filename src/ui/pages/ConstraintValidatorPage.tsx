@@ -9,7 +9,7 @@
  */
 
 import { useState, useCallback, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ToolHeader } from '../components/shared/ToolHeader';
 import { type Layout } from '../../types/layout';
 import { type PadFingerAssignment } from '../../types/executionPlan';
 import { type PerformanceMoment } from '../../types/performanceEvent';
@@ -41,7 +41,6 @@ function deepCloneMoment(moment: PerformanceMoment): PerformanceMoment {
 }
 
 export function ConstraintValidatorPage() {
-  const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState(scenarios[0].id);
   const [layout, setLayout] = useState<Layout>(() => deepCloneLayout(scenarios[0].layout));
   const [assignment, setAssignment] = useState<PadFingerAssignment>(() => ({ ...scenarios[0].padFingerAssignment }));
@@ -132,29 +131,11 @@ export function ConstraintValidatorPage() {
   }, [result]);
 
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => navigate('/')}
-            className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
-          >
-            ← Back
-          </button>
-          <h1 className="text-lg font-semibold text-gray-200">
-            Constraint Validator
-          </h1>
-        </div>
-        <span className="text-[10px] text-gray-600 uppercase tracking-wider">
-          Single-moment evaluation — no solver
-        </span>
-      </div>
-
-      {/* Three-panel layout */}
-      <div className="flex gap-6">
+    <div className="studio-tools">
+      <ToolHeader title="Constraint Validator" subtitle="Single moment · Manual evaluation" />
+      <div className="tool-panels validator-panels">
         {/* Left: Scenario Panel */}
-        <div className="w-64 flex-shrink-0">
+        <div className="tool-panel">
           <ValidatorScenarioPanel
             scenarios={scenarios}
             selectedId={selectedId}
@@ -165,7 +146,7 @@ export function ConstraintValidatorPage() {
         </div>
 
         {/* Center: Grid */}
-        <div className="flex-shrink-0">
+        <div className="tool-panel">
           <ValidatorGrid
             layout={layout}
             padFingerAssignment={assignment}
@@ -177,7 +158,7 @@ export function ConstraintValidatorPage() {
         </div>
 
         {/* Right: Results Panel */}
-        <div className="flex-1 min-w-[280px] max-w-[360px]">
+        <div className="tool-panel">
           <ValidatorResultsPanel result={result} />
         </div>
       </div>

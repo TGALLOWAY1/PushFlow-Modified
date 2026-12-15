@@ -9,7 +9,7 @@
  */
 
 import { useState, useCallback, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ToolHeader } from '../components/shared/ToolHeader';
 import { type Layout } from '../../types/layout';
 import { type PadFingerAssignment } from '../../types/executionPlan';
 import { type PerformanceMoment } from '../../types/performanceEvent';
@@ -42,7 +42,6 @@ function deepCloneMoments(moments: PerformanceMoment[]): PerformanceMoment[] {
 }
 
 export function TemporalEvaluatorPage() {
-  const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState(scenarios[0].id);
   const [layout, setLayout] = useState<Layout>(() => deepCloneLayout(scenarios[0].layout));
   const [assignment, setAssignment] = useState<PadFingerAssignment>(() => ({ ...scenarios[0].padFingerAssignment }));
@@ -124,29 +123,11 @@ export function TemporalEvaluatorPage() {
   );
 
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => navigate('/')}
-            className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
-          >
-            ← Back
-          </button>
-          <h1 className="text-lg font-semibold text-gray-200">
-            Temporal Sequence Evaluator
-          </h1>
-        </div>
-        <span className="text-[10px] text-gray-600 uppercase tracking-wider">
-          Multi-moment evaluation — no solver
-        </span>
-      </div>
-
-      {/* Main three-panel layout */}
-      <div className="flex gap-4">
+    <div className="studio-tools">
+      <ToolHeader title="Temporal Sequence Evaluator" subtitle="Multiple moments · Manual evaluation" />
+      <div className="tool-panels temporal-panels">
         {/* Left: Scenario Panel */}
-        <div className="w-56 flex-shrink-0">
+        <div className="tool-panel">
           <TemporalScenarioPanel
             scenarios={scenarios}
             selectedId={selectedId}
@@ -157,7 +138,7 @@ export function TemporalEvaluatorPage() {
         </div>
 
         {/* Center: Grid + Timeline */}
-        <div className="flex-1 flex flex-col gap-3">
+        <div className="tool-panel">
           <TemporalGrid
             layout={layout}
             padFingerAssignment={assignment}
@@ -177,7 +158,7 @@ export function TemporalEvaluatorPage() {
         </div>
 
         {/* Right: Results Panel */}
-        <div className="w-80 flex-shrink-0">
+        <div className="tool-panel">
           <TemporalResultsPanel
             result={result}
             selectedMomentIndex={selectedMomentIndex}

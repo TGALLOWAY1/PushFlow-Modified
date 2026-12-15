@@ -24,7 +24,7 @@ export interface ToggleButtonProps
   testId?: string;
 }
 
-const PRESSED = 'bg-accent-primary/25 border-accent-primary-soft/70 text-[var(--accent-primary-soft)]';
+const PRESSED = 'bg-[var(--selected-fill)] border-accent-primary text-white';
 const RELEASED = 'bg-transparent border-[var(--border-default)] text-[var(--text-secondary)] enabled:hover:text-[var(--text-primary)] enabled:hover:bg-[var(--bg-hover)]';
 
 export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(function ToggleButton(

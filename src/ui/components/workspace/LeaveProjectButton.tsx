@@ -5,6 +5,7 @@
  * The browser's own prompt covers closing the tab (useLayoutActions).
  */
 
+import { ArrowLeft } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useProject } from '../../state/ProjectContext';
 import { unkeptCandidates } from '../../state/keptCandidates';
@@ -36,7 +37,7 @@ export function LeaveProjectButton({ onLeave }: { onLeave: () => void }) {
         aria-haspopup="dialog"
         aria-expanded={at !== null}
       >
-        &larr; Library
+        <ArrowLeft size={15} aria-hidden="true" /> Library
       </button>
       {at && (
         <Popover

@@ -35,7 +35,7 @@ import { RouteLanes, RouteRuler } from '../route/RouteLanes';
 import { RouteTransportBar, useLoopSong } from '../route/RouteTransportBar';
 import { ROUTE_GUTTER_WIDTH } from '../route/routeLayout';
 
-const LABEL = 'text-pf-micro font-semibold uppercase tracking-wider text-[var(--text-tertiary)]';
+const LABEL = 'section-header';
 
 /** The Route's keys: playback and help only. It edits nothing, so Undo and Delete aren't bound here. */
 function useRouteKeys({ onSave, onOpenShortcuts, onToggleLoop }: {
