@@ -9,6 +9,11 @@ test('empty Library matches its screenshot with remote fonts blocked', async ({ 
   await page.clock.setFixedTime(FIXED_NOW);
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'New project', exact: true })).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
+  // The project controls render before the asynchronous song catalog and cover art.
+  await expect(page.getByRole('heading', { name: 'Songs to try' })).toBeVisible();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images, image => image.decode()));
+  });
   await expect(page).toHaveScreenshot('library-empty.png', { fullPage: true });
 });
