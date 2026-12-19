@@ -111,8 +111,8 @@ function useFreshness(state: ProjectState, shown: ResolvedInspection, scoring: L
 
 const ACTION = 'h-7 px-2 rounded-pf-sm border text-pf-micro font-semibold whitespace-nowrap flex-shrink-0 transition-colors focus-ring';
 const PRIMARY = `${ACTION} bg-role-candidate/20 border-role-candidate/50 text-[var(--text-primary)] hover:bg-role-candidate/30`;
-const PROMOTE = `${ACTION} bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500/30`;
-const KEEP = `${ACTION} bg-accent-primary/80 hover:bg-accent-primary text-white border-accent-primary/30`;
+const PROMOTE = `${ACTION} bg-role-active/15 hover:bg-role-active/25 text-emerald-200 border-role-active/30`;
+const KEEP = `${ACTION} bg-accent-primary/80 hover:bg-accent-primary text-black border-accent-primary/30`;
 const SUBTLE = `${ACTION} bg-[var(--bg-card)] border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]`;
 
 export function LayoutStateBar({ hint, scoring, onVariantSaved }: {

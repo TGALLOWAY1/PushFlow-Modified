@@ -46,7 +46,7 @@ export function SoundsHeader({ counts, filter, onFilter, query, onQuery }: {
         <input
           type="search"
           data-testid="sounds-search"
-          className="pf-input w-full h-7 pl-6 pr-6 text-pf-xs"
+          className="pf-input sound-search w-full h-8 text-pf-xs"
           placeholder={`Search ${total} ${total === 1 ? 'Sound' : 'Sounds'}`}
           aria-label="Search Sounds by name"
           value={query}

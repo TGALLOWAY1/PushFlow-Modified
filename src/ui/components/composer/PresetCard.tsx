@@ -75,7 +75,7 @@ export function PresetCard({
       className={`group relative px-3 py-2 rounded-lg border cursor-grab transition-colors ${
         isSelected
           ? 'bg-violet-900/30 border-violet-500/50'
-          : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600'
+          : 'bg-bg-card/50 border-border-default/50 hover:border-border-strong'
       }`}
       draggable
       onDragStart={handleDragStart}
@@ -84,7 +84,7 @@ export function PresetCard({
     >
       {/* Header: name + hand indicator */}
       <div className="flex items-center gap-2 mb-1.5">
-        <span className="text-xs font-medium text-gray-200 truncate flex-1">
+        <span className="text-xs font-medium text-text-primary truncate flex-1">
           {preset.name}
         </span>
         {hasRecordedHands(preset.pads) && (
@@ -104,7 +104,7 @@ export function PresetCard({
           className={`text-[10px] px-1.5 rounded transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
             isMirrored
               ? 'bg-violet-600/30 text-violet-300'
-              : 'bg-gray-700/50 text-gray-400 hover:text-gray-200'
+              : 'bg-bg-hover/50 text-text-secondary hover:text-text-primary'
           }`}
           onClick={(e) => {
             e.stopPropagation();
@@ -130,7 +130,7 @@ export function PresetCard({
 
       {/* Footer: metadata */}
       <div className="flex items-center gap-2 mt-1.5">
-        <span className="text-[10px] text-gray-500">
+        <span className="text-[10px] text-text-tertiary">
           {preset.pads.length === 0 ? 'pattern only' : `${preset.pads.length} pads`} · {preset.events.length} events
         </span>
         {preset.pads.length > 0 && hasUnverifiedFingering(preset.pads) && (
@@ -146,7 +146,7 @@ export function PresetCard({
         <div className="hidden group-hover:flex items-center gap-1">
           {onDuplicate && (
             <button
-              className="text-[10px] text-gray-500 hover:text-gray-300"
+              className="text-[10px] text-text-tertiary hover:text-text-secondary"
               onClick={(e) => { e.stopPropagation(); onDuplicate(preset.id); }}
               title="Duplicate"
             >
@@ -155,7 +155,7 @@ export function PresetCard({
           )}
           {onRename && (
             <button
-              className="text-[10px] text-gray-500 hover:text-gray-300"
+              className="text-[10px] text-text-tertiary hover:text-text-secondary"
               onClick={(e) => { e.stopPropagation(); onRename(preset.id); }}
               title="Rename"
             >

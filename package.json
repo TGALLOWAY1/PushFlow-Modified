@@ -13,12 +13,18 @@
     "test:coverage": "vitest run --coverage",
     "test:nightly": "vitest run --config vitest.nightly.config.ts",
     "check:no-test-hook": "node scripts/check-no-test-hook.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "songs:compose": "node scripts/compose.mjs",
+    "songs:build": "PF_SAVE_PERFORMANCES=1 vitest run test/performance && python3 scripts/validate-performances.py",
+    "songs:gallery": "PF_CAPTURE=1 playwright test performance-gallery performance-audio performance-discovery --project=chromium-1600 --workers=1 && node scripts/render-previews.mjs && node scripts/package-gallery.mjs",
+    "songs:all": "npm run songs:compose && npm run songs:build && npm run songs:gallery && python3 scripts/bundle-performances.py"
   },
   "dependencies": {
     "@tonejs/midi": "^2.0.28",
     "chroma-js": "^3.2.0",
+    "fflate": "^0.8.4",
     "lucide-react": "^0.292.0",
+    "midi-file": "^1.2.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.9.6"

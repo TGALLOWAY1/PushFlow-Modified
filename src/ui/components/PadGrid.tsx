@@ -1,3 +1,4 @@
+import { padInk } from './padInk';
 /**
  * PadGrid Component.
  *
@@ -128,7 +129,6 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
       const padKey = `${row},${col}`;
       const summary = padSummaries.get(padKey);
       const isDiff = diffPads?.has(padKey) ?? false;
-      const isLeftZone = col < 4;
 
       // Determine pad colors
       let bgColor: string;
@@ -139,7 +139,7 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
         const hands = [...summary.hands];
         if (hands.length === 1 && hands[0] !== 'Unplayable') {
           const scheme = HAND_COLORS[hands[0] as 'left' | 'right'] ?? HAND_COLORS.mixed;
-          bgColor = summary.voiceColor ? `${summary.voiceColor}40` : scheme.bg;
+          bgColor = scheme.bg;
           borderColor = scheme.border;
           textColor = scheme.text;
         } else if (hands.includes('Unplayable') && hands.length === 1) {
@@ -147,19 +147,24 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
           borderColor = HAND_COLORS.Unplayable.border;
           textColor = HAND_COLORS.Unplayable.text;
         } else {
-          bgColor = summary.voiceColor ? `${summary.voiceColor}40` : HAND_COLORS.mixed.bg;
+          bgColor = HAND_COLORS.mixed.bg;
           borderColor = HAND_COLORS.mixed.border;
           textColor = HAND_COLORS.mixed.text;
         }
       } else if (summary) {
         // Placed, but the plan plays no note on it (a Sound excluded from analysis, say).
-        bgColor = summary.voiceColor ? `${summary.voiceColor}26` : '#1e293b';
+        bgColor = 'var(--bg-hover)';
         borderColor = '#334155';
         textColor = '#94a3b8';
       } else {
-        bgColor = isLeftZone ? '#0f172a' : '#120f1f';
-        borderColor = '#1e293b';
+        bgColor = 'var(--bg-pad)';
+        borderColor = 'var(--border-subtle)';
         textColor = '#475569';
+      }
+
+      if (summary?.voiceColor && !summary.hands.has('Unplayable')) {
+        bgColor = summary.voiceColor;
+        textColor = padInk(bgColor);
       }
 
       // Finger display: show most common fingers
@@ -170,13 +175,13 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
           key={padKey}
           className={`
             relative flex flex-col items-center justify-center
-            ${padSize} rounded-pf-lg ${textSize} font-mono leading-tight
+            ${padSize} rounded-pf-sm ${textSize} font-semibold leading-tight
             border-2 transition-all duration-100
             ${isDiff ? 'ring-2 ring-amber-400/70 z-10' : ''}
-            ${summary ? (summary.hitCount > 0 ? '' : 'opacity-70') : 'opacity-40'}
+            ${summary ? (summary.hitCount > 0 ? '' : 'opacity-70') : ''}
             hover:opacity-100 hover:scale-[1.02]
           `}
-          style={{ backgroundColor: bgColor, borderColor, color: textColor }}
+          style={{ backgroundColor: bgColor, backgroundImage: 'var(--pad-sheen)', borderColor, color: textColor }}
           onClick={() => onPadClick?.(row, col)}
           title={summary
             ? `${formatPadPosition(padKey)} · ${summary.voiceName} · ${summary.hitCount > 0 ? `Fingers ${[...summary.fingers].join(', ')} · ${summary.hitCount} hits` : 'no notes in this plan'}`
@@ -186,7 +191,7 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
             <>
               {/* Voice name */}
               <span
-                className="block w-full px-0.5 text-center text-pf-micro font-semibold text-white/90 leading-[13px] overflow-hidden [overflow-wrap:anywhere]"
+                className="block w-full px-0.5 text-center text-pf-micro font-semibold leading-[13px] overflow-hidden [overflow-wrap:anywhere]"
                 style={{ display: '-webkit-box', WebkitLineClamp: nameLines, WebkitBoxOrient: 'vertical' }}
               >
                 {(summary.voiceId && shortLabels?.get(summary.voiceId)) || padLabel(summary.voiceName ?? '', namePrefix, padPx, nameLines)}
@@ -197,7 +202,7 @@ export function PadGrid({ layout, voices, assignments, onPadClick, compact, diff
               </span>
               {/* Hit count badge */}
               {!compact && summary.hitCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 text-pf-micro font-bold bg-black/40 rounded px-0.5" style={{ color: textColor }}>
+                <span className="absolute top-0.5 right-0.5 text-pf-micro font-bold rounded px-0.5" style={{ color: textColor }}>
                   {summary.hitCount}
                 </span>
               )}

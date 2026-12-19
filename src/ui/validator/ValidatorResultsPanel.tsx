@@ -15,7 +15,7 @@ interface Props {
 export function ValidatorResultsPanel({ result }: Props) {
   if (!result) {
     return (
-      <div className="flex items-center justify-center h-32 text-gray-500 text-sm">
+      <div className="flex items-center justify-center h-32 text-text-tertiary text-sm">
         Select a scenario to see results
       </div>
     );
@@ -76,7 +76,7 @@ function StatusBadge({
       >
         {status === 'valid' ? 'Valid' : 'Violation'}
       </span>
-      <span className="text-[10px] text-gray-500 uppercase tracking-wider">
+      <span className="text-pf-micro text-text-tertiary uppercase tracking-wider">
         tier: {tier}
       </span>
     </div>
@@ -95,15 +95,15 @@ function CostDimensionsTable({ dimensions }: { dimensions: CostDimensions }) {
 
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Cost Dimensions
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50">
+      <div className="bg-bg-card/50 rounded border border-border-default/50">
         {rows.map(({ label, key }) => (
           <div
             key={key}
             className={`flex justify-between px-3 py-1.5 text-xs ${
-              key === 'total' ? 'border-t border-gray-600/50 font-semibold text-gray-200' : 'text-gray-400'
+              key === 'total' ? 'border-t border-border-strong/50 font-semibold text-text-primary' : 'text-text-secondary'
             }`}
           >
             <span>{label}</span>
@@ -134,12 +134,12 @@ function PoseDetailSection({
 
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Pose Detail
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50">
+      <div className="bg-bg-card/50 rounded border border-border-default/50">
         {items.map(({ label, value }) => (
-          <div key={label} className="flex justify-between px-3 py-1.5 text-xs text-gray-400">
+          <div key={label} className="flex justify-between px-3 py-1.5 text-xs text-text-secondary">
             <span>{label}</span>
             <span className="font-mono tabular-nums">{value.toFixed(4)}</span>
           </div>
@@ -152,7 +152,7 @@ function PoseDetailSection({
 function EvidenceSection({ evidence }: { evidence: ConstraintViolationEvidence[] }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Violations ({evidence.length})
       </h3>
       <div className="flex flex-col gap-2">
@@ -168,31 +168,31 @@ function EvidenceCard({ evidence }: { evidence: ConstraintViolationEvidence }) {
   return (
     <div className="bg-red-500/10 border border-red-500/20 rounded p-2.5">
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 font-mono">
+        <span className="text-pf-micro px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 font-mono">
           {evidence.constraintId}
         </span>
-        <span className="text-[10px] text-gray-500 uppercase">
+        <span className="text-pf-micro text-text-tertiary uppercase">
           {evidence.severity}
         </span>
       </div>
-      <p className="text-xs text-gray-300 leading-relaxed">{evidence.message}</p>
+      <p className="text-xs text-text-secondary leading-relaxed">{evidence.message}</p>
       {(evidence.measuredValue !== undefined || evidence.threshold !== undefined) && (
-        <div className="flex gap-3 mt-1.5 text-[10px] text-gray-500">
+        <div className="flex gap-3 mt-1.5 text-pf-micro text-text-tertiary">
           {evidence.measuredValue !== undefined && (
             <span>measured: <span className="text-red-300 font-mono">{evidence.measuredValue.toFixed(2)}</span></span>
           )}
           {evidence.threshold !== undefined && (
-            <span>limit: <span className="text-gray-400 font-mono">{evidence.threshold.toFixed(2)}</span></span>
+            <span>limit: <span className="text-text-secondary font-mono">{evidence.threshold.toFixed(2)}</span></span>
           )}
         </div>
       )}
       {evidence.pads && (
-        <div className="mt-1 text-[10px] text-gray-500">
+        <div className="mt-1 text-pf-micro text-text-tertiary">
           pads: {evidence.pads.join(', ')}
         </div>
       )}
       {evidence.fingers && (
-        <div className="text-[10px] text-gray-500">
+        <div className="text-pf-micro text-text-tertiary">
           fingers: {evidence.fingers.join(', ')}
         </div>
       )}
@@ -207,7 +207,7 @@ function AssignmentIssuesSection({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Assignment Issues ({issues.length})
       </h3>
       <div className="flex flex-col gap-1.5">
@@ -216,7 +216,7 @@ function AssignmentIssuesSection({
             key={i}
             className="bg-amber-500/10 border border-amber-500/20 rounded px-2.5 py-2 text-xs text-amber-300"
           >
-            <span className="font-mono text-[10px] text-amber-400">[{issue.type}]</span>{' '}
+            <span className="font-mono text-pf-micro text-amber-400">[{issue.type}]</span>{' '}
             {issue.message}
           </div>
         ))}
@@ -232,19 +232,19 @@ function GripRejectionsSection({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Grip Rejections (debug)
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50 max-h-32 overflow-y-auto">
+      <div className="bg-bg-card/50 rounded border border-border-default/50 max-h-32 overflow-y-auto">
         {rejections.slice(0, 20).map((r, i) => (
-          <div key={i} className="flex gap-2 px-2.5 py-1 text-[10px] text-gray-500 border-b border-gray-700/30 last:border-b-0">
-            <span className="font-mono text-gray-400">{r.rule}</span>
+          <div key={i} className="flex gap-2 px-2.5 py-1 text-pf-micro text-text-tertiary border-b border-border-default/30 last:border-b-0">
+            <span className="font-mono text-text-secondary">{r.rule}</span>
             <span>{r.fingerA}↔{r.fingerB}</span>
             <span className="ml-auto font-mono">{r.actual.toFixed(2)} / {r.limit.toFixed(1)}</span>
           </div>
         ))}
         {rejections.length > 20 && (
-          <div className="px-2.5 py-1 text-[10px] text-gray-600">
+          <div className="px-2.5 py-1 text-pf-micro text-text-tertiary">
             +{rejections.length - 20} more...
           </div>
         )}

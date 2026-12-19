@@ -58,6 +58,11 @@ test.describe('S2.2b · readability floor', () => {
     await suggestStartingLayout(page, pf);
     await waitForAnalysis(pf);
     expect(await gridAndTimelineAudit(page), 'default labels').toEqual([]);
+    const guide = page.getByTestId('moment-dock-hint');
+    await expect(guide.getByRole('img', { name: /left hand.*right hand/i })).toBeVisible();
+    await expect(guide).toContainText('Little finger');
+    const dock = page.getByTestId('moment-dock');
+    expect(await dock.evaluate(el => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
 
     // Every grid label on: note names, positions and fingers.
     await page.getByRole('button', { name: 'View settings' }).click();
@@ -71,6 +76,7 @@ test.describe('S2.2b · readability floor', () => {
     // A selected moment: its fingers on the pads, and the moment inspector
     // docked beside the grid (S4.2), which the audit covers too.
     await selectMoment(page, 3);
+    await expect(guide).toBeHidden();
     await expect(page.getByTestId('transition-preview')).toHaveText(/^Next: Event 5 in \d+ ms/);
     expect(await gridAndTimelineAudit(page), 'moment selected').toEqual([]);
   });

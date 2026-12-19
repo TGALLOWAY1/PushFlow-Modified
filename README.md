@@ -1,31 +1,63 @@
 # PushFlow V3
 
-**Performance-Mapping and Playability-Analysis Tool for Ableton Push 3**
+Arrange a MIDI song for the **Ableton Push 3**, rehearse it with a backing track, and see how far your hands have to travel across the 8×8 grid. Try any of the ten original songs with your computer keyboard and the built-in synth. You can start without a controller or an Ableton Live session.
 
-PushFlow helps you map sounds onto the Push 3's 8x8 pad grid and analyze whether the result is playable. It models real-world biomechanical constraints — finger spans, hand speed, fatigue — to evaluate layouts and generate alternatives that are physically comfortable and performable.
+[Run locally](#development) · [Browse the MIDI files](public/performances/) · [Performance guide](docs/songwriting-to-performance.md) · [Layout editor](#layout-editor)
 
-The product promise is: **converge on a Layout plus Execution Plan that is playable, understandable, and worth keeping.**
+![Performance Gallery with the featured Relay session and ten songs to preview, filter or play](docs/screenshots/readme/performance-gallery.png)
 
-![Project Library](docs/screenshots/readme/project-library.png)
+## Play your first drop
 
----
+1. Open **Performance Gallery** and choose **Start practice** on **Relay**. The session opens on **Drop A** at bar 25 with the **Hybrid** arrangement.
+2. Listen to **Reference** once to hear all the parts. Turn on **Keyboard**, set the tempo to **75%**, then choose **Play along**. The backing leaves your part open.
+3. When the first stack reaches the yellow line, press <kbd>F</kbd> (kick), <kbd>S</kbd> (hat) and <kbd>K</kbd> (Motor bass) together. Hold the longer notes to their ends. Turn on **Loop** to repeat the section.
 
-## Features
+![Relay rehearsal showing keyboard shortcuts, suggested fingers and the three notes that land together on beat one](docs/screenshots/readme/rehearsal.png)
+
+At bar 29 the drums move to the backing track so you can play the **Pulse** synth riff. Return to the drum pads at bar 37. Choose **Practice riff** to jump straight to the switch.
+
+<details>
+<summary>See the handoff from drums to Pulse</summary>
+
+![Pulse keys and fingering cues at bar 29 while the drums play automatically](docs/screenshots/readme/instrument-handoff.png)
+
+</details>
+
+## Arrange a performance
+
+Open a song card or choose **Import MIDI** in the gallery. In **Plan**, start with **Simple**, **Hybrid** or **Expressive**. You can change just one passage, for example by keeping the bass live while a clip plays a busy drum fill.
+
+In **Workspace**, select a pad to find its notes in the timeline, or select a note to find its pad. Move a sound, lock its position and choose **Rebuild** to update the performance.
+
+![Relay workspace with a color-coded Push 3 pad layout beside the performance MIDI timeline](docs/screenshots/readme/performance-workspace.png)
+
+**Export ZIP** before leaving to keep your edits. Reopen the ZIP in the gallery to continue. The package includes the plan, MIDI parts and routing guides. The gallery works on a separate copy, so your source MIDI and layout projects stay intact.
+
+[Try Relay MIDI](public/performances/relay.mid) · [Understand the exports](docs/songwriting-to-performance.md#file-and-routing-contract) · [Review the fingering model](docs/performance-ergonomics.md)
+
+## Layout editor
+
+Use **My projects** to map individual sounds, compare candidate layouts and inspect finger assignments. Open the demo project to try the editor with an existing MIDI clip.
+
+<details>
+<summary>See the project library</summary>
+
+![My projects with the demo project ready to continue](docs/screenshots/readme/project-library.png)
+
+</details>
 
 ### MIDI Import & Sound Identity
 - Import `.mid` files — each unique MIDI pitch becomes a **Sound** with stable identity
 - Sounds persist across all layout operations: cloning, promotion, variant saving, and discard
 - Color-coded sounds panel with hit count, grid position, hand/finger preference controls
 
-### Interactive 8x8 Push Grid
-- Drag-and-drop sound assignment to the 64-pad grid
-- Left Hand / Right Hand zone visualization
-- Timeline-linked mode: grid highlights active pads during playback
-- Onion skin overlay for comparing transitions visually
-- Placement lock icons on locked pads
-- Finger assignment overlay per event
+### Interactive 8×8 Push Grid
 
-![Editor Workspace](docs/screenshots/readme/editor-workspace.png)
+Drag a sound onto a pad, or choose **Suggest a starting layout** to try a two-handed arrangement. The pad and its timeline notes use the same sound color. Lock a pad to keep it in place while you generate alternatives.
+
+![The layout editor with seven sounds on the Push grid, a numbered finger guide, the timeline and layout analysis](docs/screenshots/readme/editor-workspace.png)
+
+The **Finger guide** shows how to read each assignment. **L2** means left index finger and **R3** means right middle finger. Select a note to see which pads to strike together. Use <kbd>←</kbd> and <kbd>→</kbd> to step through events, or hold <kbd>Shift</kbd> to jump between difficult ones.
 
 ### Layout Workflow
 PushFlow uses a three-tier layout lifecycle:
@@ -49,7 +81,7 @@ PushFlow uses a three-tier layout lifecycle:
 - **Cost Toggles** — Selectively enable/disable cost families for diagnostic auditing
 - **Calculate Cost** — Instantly evaluate any layout against the cost model
 
-![Generated Layouts](docs/screenshots/readme/generated-layouts.png)
+![Read-only preview of a generated layout and its playability analysis](docs/screenshots/readme/generated-layouts.png)
 
 ### Analysis & Diagnostics
 - **Three-layer cost breakdown** — Feasibility verdict, ergonomic factor bars, difficulty summary
@@ -74,6 +106,17 @@ PushFlow uses a three-tier layout lifecycle:
 - Muted sounds are silent but still shown, so they can always be un-muted
 - All sound streams shown, including unplayable events
 
+### Performance Route
+
+Choose **Route** in the editor to see the whole song. The upper lanes show your sections and Push modes. The lower lanes show what Ableton plays. The route follows the active layout while you preview alternatives in the editor.
+
+<details>
+<summary>See the Performance Route for the demo project</summary>
+
+![The demo project in Performance Route with its section, Push mode lane and seven aligned MIDI lanes](docs/screenshots/readme/performance-route.png)
+
+</details>
+
 ### Layout Candidates
 - Generated candidate list with tradeoff profile summaries
 - Compare mode for side-by-side layout inspection (read-only)
@@ -91,7 +134,7 @@ PushFlow uses a three-tier layout lifecycle:
 - **Grip Feasibility** — Validation against biomechanical limits. A moment that asks one finger to strike two pads at once, or a hand to move faster than physiologically possible, is genuinely infeasible; a wide reach or an unusual grip is expensive rather than rejected.
 
 ### Getting Started
-After importing MIDI the grid is empty — PushFlow never places sounds for you.
+Importing MIDI in **My projects** leaves the grid empty.
 Drag them onto pads, or take one of the two explicit, one-click starting points
 above the grid: **Place as in Drum Rack** puts each Sound on the pad that plays
 its MIDI note in Push's 64-pad Drum Rack layout (the layout your clip was
@@ -166,6 +209,7 @@ fingers and forced pads to share one — manufacturing simultaneity conflicts.
 
 ```
 src/
+  performance/         # Song analysis, live and backing parts, bank placement, guides and MIDI export
   engine/
     solvers/           # Beam solver (finger assignment), structural lookahead
     optimization/      # Annealing solver, greedy optimizer, multi-candidate generator, optimizer registry
@@ -186,6 +230,7 @@ src/
     engineConfig.ts    # EngineConfiguration, AnnealingConfig, OptimizationMode
     performance.ts     # Performance, PerformanceEvent
   ui/
+    performance/       # Gallery, arrangement controls, rehearsal track and browser synth
     components/        # Grid and timeline at the top level; panels/, workspace/, shared/, composer/, loop-editor/, Homepage/
     pages/             # ProjectLibraryPage, ProjectEditorPage, and the optimizer, validator and temporal debug pages
     state/             # ProjectContext, reducers, undo/redo
@@ -198,6 +243,7 @@ src/
   import/              # MIDI file import, Sound naming
   utils/               # ID generation, MIDI note names, seeded RNG, Sound palette
 test/
+  performance/         # Song reconstruction, pad mapping, handoffs and package round trips
   types/               # Voice identity round-trip, layout role validation
   engine/              # Solver, optimization, evaluation, feasibility tests
   ui/                  # Reducers, persistence, hooks and component tests
@@ -209,7 +255,9 @@ test/
 
 ### Pipeline and Dataflow
 
-For a code-level graph, see [docs/dataflow-diagram.md](docs/dataflow-diagram.md). The runtime pipeline breaks down into these stages:
+The gallery and layout editor share the [MIDI decoder](src/import/readMidi.ts). The gallery groups notes by musical role, builds a plan for each section and assigns the live parts to pads. The [performance guide](docs/songwriting-to-performance.md) explains how the same plan drives rehearsal and MIDI export.
+
+The [layout editor pipeline](docs/dataflow-diagram.md) runs from MIDI import through autosave.
 
 | Stage | Main entrypoints | What happens | Models / functions called | Artifacts created |
 |-------|------------------|--------------|----------------------------|-------------------|
@@ -272,7 +320,8 @@ PushFlow does not call remote AI/LLM services. The "models" in this repo are loc
 
 | Model | Purpose | Primary code |
 |------|---------|--------------|
-| **MIDI parse model** | turn `.mid` bytes into canonical note events | `@tonejs/midi`, `src/import/midiImport.ts` |
+| **MIDI parse model** | turn `.mid` bytes into canonical note events | `@tonejs/midi`, `src/import/readMidi.ts` |
+| **Performance planner** | divide parts between live pads, instrument keys and backing, then assign fingers per section | `src/performance/planner.ts`, `src/performance/placement.ts` |
 | **Biomechanical feasibility model** | reject impossible grips and pad combinations | `src/engine/prior/feasibility.ts`, `src/engine/prior/biomechanicalModel.ts` |
 | **Hand-zone / surface model** | reason about left/right zones and pad distances | `src/engine/surface/handZone.ts`, `src/engine/surface/padGrid.ts` |
 | **Beam search model** | compute hand/finger assignments for a fixed layout | `src/engine/solvers/beamSolver.ts` |
@@ -304,22 +353,18 @@ That progression is the core contract of the product: PushFlow starts with music
 1. Go to your repo **Settings > Pages**
 2. Under **Source**, select **GitHub Actions** (not "Deploy from a branch")
 3. Push to `main` — `.github/workflows/deploy.yml` builds and deploys `dist/`
-4. Visit `https://tgalloway1.github.io/pushflow-modified/`
-
-### Replace Placeholder Favicon
-The favicon (`public/favicon.svg`) can be replaced with a designed icon when ready. (The PWA icons that used to sit beside it went with the PWA service worker, removed in March.)
+4. Visit `https://tgalloway1.github.io/PushFlow-Modified/`
 
 ---
 
 ## Development
 
 ### Prerequisites
-- Node.js 18+
-- npm
+- Node.js 22.12+ recommended, with npm
 
 ### Commands
 ```bash
-npm install              # Install dependencies
+npm ci                   # Install the locked dependencies
 npm run dev              # Dev server at http://localhost:5173
 npm run build            # TypeScript check + Vite production build
 npm run typecheck        # TypeScript type checking only
@@ -328,12 +373,25 @@ npm run test:run         # Run tests once (CI mode)
 npm run test:coverage    # Run tests with coverage report
 ```
 
+### Refresh the screenshots and examples
+
+The songs ship with the app. To reproduce the README screenshots or rebuild the downloadable examples, install Playwright Chromium or point `PW_CHROMIUM` at an existing Chromium executable. The full example build also needs Python 3.10+.
+
+```bash
+npx playwright install chromium
+node scripts/take-screenshots.mjs   # Refresh docs/screenshots/readme/ from the running UI
+npm run songs:all                   # Compose, validate and package all 30 arrangements
+```
+
+Open the generated `results/PushFlow.html` offline or unpack `results/PushFlow-results.zip` to inspect the MIDI, guides and validation reports. These outputs stay local.
+
 ---
 
 ## Test Suite
 
 The test suite validates critical invariants:
 
+- **Performance reconstruction** — Live parts and backing together reproduce every source note at its original tick across ten songs and three arrangements
 - **Sound Identity Round-Trip** — IDs survive clone, promote, variant save, and discard
 - **Layout State Transitions** — Active/Working/Variant lifecycle correctness
 - **Execution Plan Binding** — Plans are layout-bound, staleness detection works

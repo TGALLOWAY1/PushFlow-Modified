@@ -72,7 +72,7 @@ export function Checkbox({
             onChange={e => onChange(e.currentTarget.checked)}
           />
           {marked && (
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-white">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-bg-app">
               {indeterminate ? <Minus size={12} strokeWidth={3} /> : <Check size={12} strokeWidth={3} />}
             </span>
           )}

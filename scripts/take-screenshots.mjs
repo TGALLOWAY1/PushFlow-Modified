@@ -1,13 +1,18 @@
 /**
- * Regenerates the three README screenshots in docs/screenshots/readme/.
+ * Regenerates the README screenshots in docs/screenshots/readme/.
  *
  * Usage:  node scripts/take-screenshots.mjs
  *
- * Starts its own Vite dev server (or uses URL if set), opens the demo project
- * (TEST MIDI 1) at 1600×1000 and captures:
- *   editor-workspace.png   the workspace after "Suggest a starting layout"
- *   generated-layouts.png  candidate A, inspected read-only after Generate
- *   project-library.png    the Library with the demo project
+ * Starts its own Vite server (or uses URL if set) and opens the gallery and
+ * TEST MIDI 1 demo at 1600×1000. Capture the live UI for both workflows.
+ *   performance-gallery.png    the ten songs and featured session
+ *   rehearsal.png              Relay's first drop with keyboard labels
+ *   performance-workspace.png  the pads and matching performance MIDI
+ *   instrument-handoff.png     the Pulse riff over automatic drum backing
+ *   editor-workspace.png       the workspace after "Suggest a starting layout"
+ *   performance-route.png      the song on the Performance Route
+ *   generated-layouts.png      candidate A, inspected read-only after Generate
+ *   project-library.png        the Library with the demo project
  *
  * PW_CHROMIUM points at a Chromium binary if Playwright's bundled browser isn't
  * installed (in a cloud session: /opt/pw-browsers/chromium). PORT sets the dev
@@ -40,7 +45,12 @@ async function waitForServer(url, timeoutMs = 60_000) {
 }
 
 async function screenshot(page, name) {
-  await page.screenshot({ path: resolve(OUT_DIR, `${name}.png`) });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(image => image.decode()));
+  });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: resolve(OUT_DIR, `${name}.png`), fullPage: true, animations: 'disabled' });
   console.log(`  ✓ docs/screenshots/readme/${name}.png`);
 }
 
@@ -59,28 +69,57 @@ async function main() {
     const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
     const page = await (await browser.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
     page.on('dialog', dialog => dialog.accept());
+    await page.route(/^https?:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+    const button = name => page.getByRole('button', { name, exact: true });
+
+    console.log('Opening the Performance Gallery…');
+    await page.goto(URL);
+    await button('Performance Gallery').click();
+    await page.getByRole('link', { name: 'Open Relay' }).waitFor();
+    await screenshot(page, 'performance-gallery');
+
+    await page.getByRole('link', { name: 'Start practice' }).click();
+    await page.getByLabel('Practice tempo').selectOption('0.75');
+    await button('Loop').click();
+    await button('Keyboard').click();
+    await page.locator('.pt-names kbd').first().waitFor();
+    await screenshot(page, 'rehearsal');
+
+    await button('Keyboard').click();
+    await button('Workspace').click();
+    await page.locator('.pf-midi').waitFor();
+    await screenshot(page, 'performance-workspace');
+
+    await button('Practice riff →').click();
+    await page.getByRole('heading', { name: /Pulse/ }).waitFor();
+    await screenshot(page, 'instrument-handoff');
 
     console.log('Opening the demo project…');
     await page.goto(URL, { waitUntil: 'networkidle' });
-    await page.getByTestId('library-open-demo').click();
+    await button('Open demo project').click();
     await page.waitForURL('**/project/**', { timeout: 30_000 });
 
     console.log('Suggesting a starting layout…');
     await page.getByRole('button', { name: 'Suggest a starting layout' }).click({ timeout: 30_000 });
     await page.getByTestId('save-status').and(page.locator('[data-save-status="saved"]')).waitFor({ timeout: 30_000 });
-    await page.waitForTimeout(2500); // let the scoring worker fill the Layout summary
+    await page.getByTestId('analysis-numbers').waitFor();
+    await page.getByTestId('toast').first().waitFor({ state: 'hidden' });
     await screenshot(page, 'editor-workspace');
 
     console.log('Generating candidates…');
     await page.getByRole('button', { name: /^Generate( layouts from scratch)?$/ }).click();
     // After Generate the grid shows candidate A read-only (decision Q4).
-    await page.getByTestId('state-bar').and(page.locator('[data-read-only="true"]')).waitFor({ timeout: 180_000 });
+    await page.getByTestId('state-bar').and(page.locator('[data-read-only="true"]')).waitFor({ timeout: 300_000 });
     await page.waitForTimeout(1500);
     await screenshot(page, 'generated-layouts');
 
+    await page.getByTestId('toolbar-route').click();
+    await page.getByTestId('route-lane').first().waitFor();
+    await screenshot(page, 'performance-route');
+
     console.log('Back to the Library…');
     await page.goto(URL, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(2500);
+    await page.getByTestId('project-continue').waitFor();
     await screenshot(page, 'project-library');
 
     await browser.close();

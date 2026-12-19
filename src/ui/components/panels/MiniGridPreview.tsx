@@ -20,20 +20,20 @@ interface MiniGridPreviewProps {
 
 export function MiniGridPreview({ layout, soundStreams, size = 1, highlighted = false }: MiniGridPreviewProps) {
   const cellSize = Math.round(18 * size);
-  const gap = 1;
+  const gap = Math.max(1, Math.round(cellSize * 0.09));
   const gridSize = cellSize * 8 + gap * 7;
   const soundStreamLookup = buildSoundStreamLookup(soundStreams);
 
   return (
     <div
       className={`rounded-lg overflow-hidden border ${
-        highlighted ? 'border-blue-500/50' : 'border-gray-700/50'
+        highlighted ? 'border-accent-primary/50' : 'border-border-subtle'
       }`}
       style={{
         width: gridSize + 4,
         height: gridSize + 4,
         padding: 2,
-        backgroundColor: 'rgba(17, 24, 39, 0.8)',
+        backgroundColor: 'var(--bg-app)',
       }}
     >
       <div
@@ -52,7 +52,7 @@ export function MiniGridPreview({ layout, soundStreams, size = 1, highlighted = 
           const padToVoice = layout?.padToVoice || (layout as any)?.cells || {};
           const voice = padToVoice[padKey];
           const stream = soundStreamLookup.forVoice(voice);
-          const color = stream?.color ?? voice?.color ?? '#4b5563';
+          const color = stream?.color ?? voice?.color ?? 'var(--bg-pad)';
 
           return (
             <div
@@ -62,8 +62,9 @@ export function MiniGridPreview({ layout, soundStreams, size = 1, highlighted = 
               style={{
                 width: cellSize,
                 height: cellSize,
-                backgroundColor: color ?? 'rgba(31, 41, 55, 0.5)',
-                opacity: voice ? 0.85 : 0.3,
+                backgroundColor: color,
+                backgroundImage: 'var(--pad-sheen)',
+                borderRadius: cellSize * 0.12,
               }}
             />
           );

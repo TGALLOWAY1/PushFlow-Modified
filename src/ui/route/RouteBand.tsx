@@ -131,7 +131,7 @@ function SectionCard({ section, axis, modes, state, liveMode }: {
   const width = Math.max(0, xOfBar(axis, section.endBar) - left - 4);
   const detail: CardDetail = cardDetail(width);
   const tooltip = sectionTooltip(section, modes, state);
-  const ring = state === 'active' ? (liveMode ? modeColour(liveMode) : 'var(--text-primary)') : undefined;
+  const ring = state === 'active' ? (liveMode ? modeColour(liveMode) : 'var(--accent-primary-soft)') : undefined;
   const showText = detail === 'full' || detail === 'abbr' || detail === 'glyphs';
   return (
     <article
@@ -146,7 +146,7 @@ function SectionCard({ section, axis, modes, state, liveMode }: {
           ? 'bg-bg-card/75 border-[var(--border-default)]'
           : state === 'done'
             ? 'bg-[var(--bg-card)] border-[var(--border-default)]'
-            : 'bg-[var(--bg-card)]'
+            : 'bg-accent-primary/20'
       }`}
       style={{
         left: left + 2,

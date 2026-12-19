@@ -8,7 +8,7 @@
  * - GridMapping → Layout, .cells → .padToVoice
  */
 
-import { Midi } from '@tonejs/midi';
+import { readMidi } from './readMidi';
 import { type Performance, type InstrumentConfig } from '../types/performance';
 import { type PerformanceEvent, type PerformanceMoment } from '../types/performanceEvent';
 import { type Voice } from '../types/voice';
@@ -72,7 +72,7 @@ export async function parseMidiProject(
   fileName?: string,
   existingConfig?: InstrumentConfig
 ): Promise<MidiProjectData> {
-  const midiData = new Midi(arrayBuffer);
+  const midiData = readMidi(arrayBuffer);
   const events: PerformanceEvent[] = [];
   const tracks: ImportedTrack[] = [];
 

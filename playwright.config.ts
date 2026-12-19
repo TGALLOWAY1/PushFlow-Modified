@@ -52,7 +52,13 @@ projects.push({
 if (process.env.PW_FIREFOX) {
   projects.push({
     name: 'firefox-1366',
-    use: { ...devices['Desktop Firefox'], viewport: viewports[0].viewport, deviceScaleFactor: 1 },
+    use: {
+      ...devices['Desktop Firefox'],
+      viewport: viewports[0].viewport, deviceScaleFactor: 1,
+      // Headless Linux runners can lack an audio sink. Give Firefox a virtual
+      // output so the real Web Audio clock can drive the rehearsal playhead.
+      launchOptions: { firefoxUserPrefs: { 'media.cubeb.force_mock_context': true } },
+    },
   });
 }
 

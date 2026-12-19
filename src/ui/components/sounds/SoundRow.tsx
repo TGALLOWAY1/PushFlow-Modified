@@ -118,7 +118,7 @@ export function SoundRow({
       data-armed={isArmed ? 'true' : undefined}
       data-placement={placed ? 'on-grid' : 'to-place'}
       className={`
-        group relative flex items-center gap-1 py-1 pr-1.5 rounded-pf-sm text-pf-sm select-none
+        group relative flex items-center gap-1 py-2 pr-1.5 rounded-pf-md text-pf-sm select-none
         border transition-colors duration-fast
         cursor-grab active:cursor-grabbing
         ${isGrouped ? 'pl-6' : 'pl-3.5'}
@@ -179,7 +179,7 @@ export function SoundRow({
         <GripVertical size={11} />
       </span>
 
-      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ backgroundColor: sound.color }} />
+      <span aria-hidden="true" className="w-2.5 h-4 rounded-sm flex-shrink-0" style={{ backgroundColor: sound.color }} />
 
       {/* Name: double-click, F2, Enter or the pencil renames it (T17) */}
       {isRenaming ? (

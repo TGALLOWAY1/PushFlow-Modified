@@ -44,12 +44,12 @@ export function RouteRail({ level, captions }: {
                   aria-hidden="true"
                   className={`w-3 h-3 rounded-full flex-shrink-0 border-2 ${
                     current
-                      ? 'border-[var(--text-primary)] bg-[var(--text-primary)]'
+                      ? 'border-[var(--gold)] bg-[var(--gold)]'
                       : reached ? 'border-[var(--text-primary)]' : 'border-[var(--border-strong)]'
                   }`}
                 />
                 <span className="flex flex-col min-w-0">
-                  <span className={`text-pf-micro font-semibold uppercase tracking-wider ${current ? 'text-[var(--text-primary)]' : 'text-[var(--text-tertiary)]'}`}>
+                  <span className={`text-pf-micro font-semibold uppercase tracking-wider ${current ? 'text-[var(--gold)]' : 'text-[var(--text-tertiary)]'}`}>
                     {name}
                   </span>
                   <span data-testid="route-rail-caption" className="text-pf-micro text-[var(--text-tertiary)] truncate">

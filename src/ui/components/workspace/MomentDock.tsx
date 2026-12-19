@@ -11,6 +11,7 @@
 import { useProject } from '../../state/ProjectContext';
 import { getInspectedLayout } from '../../state/projectState';
 import { useCurrentMoment } from '../../hooks/useCurrentMoment';
+import { FingerGuide } from './FingerGuide';
 import { MomentViewControl } from './MomentViewControl';
 import { PadInspector } from './PadInspector';
 import { MomentInspector } from './MomentInspector';
@@ -32,11 +33,18 @@ export function MomentDock() {
       {padSelected && <PadInspector />}
       {eventSelected && <MomentInspector />}
       {!padSelected && !eventSelected && (
-        <p data-testid="moment-dock-hint" className="text-pf-xs text-[var(--text-tertiary)] leading-relaxed">
-          {state.isPlaying
-            ? 'Playing: each event shows here as the playhead reaches it.'
-            : 'Select an event (the Events list, the timeline, ←/→ or Shift+←/→ for the hard ones) to see its strikes on the grid. Click a pad to inspect it.'}
-        </p>
+        <div data-testid="moment-dock-hint" className="moment-help">
+          <FingerGuide />
+          <div className="text-pf-sm text-text-secondary leading-relaxed">
+            {state.isPlaying ? 'Each event appears here as you play.' : (
+              <>
+                <p>Select a pad to inspect it, or a timeline note to see the fingering.</p>
+                <div className="moment-keys"><kbd>←</kbd><kbd>→</kbd> Step through events</div>
+                <div className="moment-keys"><kbd>Shift</kbd> + <kbd>←</kbd><kbd>→</kbd> Hard events</div>
+              </>
+            )}
+          </div>
+        </div>
       )}
     </section>
   );

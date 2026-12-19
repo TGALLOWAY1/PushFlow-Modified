@@ -131,7 +131,7 @@ export function TransportBar() {
           className={`focus-ring flex-shrink-0 h-7 flex items-center justify-center gap-1 rounded-pf-sm text-pf-xs font-bold transition-colors ${
             state.isPlaying
               ? 'bg-amber-500 text-amber-950 border border-amber-400'
-              : 'bg-emerald-600 text-white border border-emerald-500 hover:bg-emerald-500'
+              : 'pf-btn-primary'
           }`}
           style={{ width: TRANSPORT_WIDTHS.play }}
           onClick={() => dispatch({ type: 'TOGGLE_PLAYING' })}

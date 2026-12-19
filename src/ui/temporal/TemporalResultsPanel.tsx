@@ -17,7 +17,7 @@ interface Props {
 export function TemporalResultsPanel({ result, selectedMomentIndex }: Props) {
   if (!result) {
     return (
-      <div className="flex items-center justify-center h-32 text-gray-500 text-sm">
+      <div className="flex items-center justify-center h-32 text-text-tertiary text-sm">
         Select a scenario to see results
       </div>
     );
@@ -52,7 +52,7 @@ export function TemporalResultsPanel({ result, selectedMomentIndex }: Props) {
       {/* Per-Event Cost for selected moment */}
       {selectedEvent && (
         <div>
-          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+          <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
             Moment {selectedMomentIndex} Cost
           </h3>
           <CostDimensionsTable
@@ -60,7 +60,7 @@ export function TemporalResultsPanel({ result, selectedMomentIndex }: Props) {
             dimensions={selectedEvent.dimensions}
             compact
           />
-          <div className="mt-1 text-[10px] text-gray-500">
+          <div className="mt-1 text-pf-micro text-text-tertiary">
             feasibilityTier: {selectedEvent.feasibilityTier}
             {' '} | notes: {selectedEvent.noteAssignments.length}
           </div>
@@ -111,12 +111,12 @@ function OverallStatusBadge({
         <span className={`text-sm font-semibold px-3 py-1.5 rounded-full border ${statusColor}`}>
           {status === 'valid' ? 'Valid' : status === 'degraded' ? 'Degraded' : 'Violation'}
         </span>
-        <span className="text-[10px] text-gray-500 uppercase tracking-wider">
+        <span className="text-pf-micro text-text-tertiary uppercase tracking-wider">
           tier: {tier}
         </span>
       </div>
       {firstFailingTransition >= 0 && (
-        <div className="text-[10px] text-red-300 bg-red-500/10 border border-red-500/20 rounded px-2 py-1">
+        <div className="text-pf-micro text-red-300 bg-red-500/10 border border-red-500/20 rounded px-2 py-1">
           First failure: transition {firstFailingTransition}→{firstFailingTransition + 1}
         </div>
       )}
@@ -145,11 +145,11 @@ function CostDimensionsTable({
   return (
     <div>
       {label && (
-        <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
           {label}
         </h3>
       )}
-      <div className="bg-gray-800/50 rounded border border-gray-700/50">
+      <div className="bg-bg-card/50 rounded border border-border-default/50">
         {rows.map(({ label: rowLabel, key }) => {
           const val = dimensions[key];
           const isInfinite = !isFinite(val);
@@ -157,7 +157,7 @@ function CostDimensionsTable({
             <div
               key={key}
               className={`flex justify-between px-3 ${compact ? 'py-1' : 'py-1.5'} text-xs ${
-                key === 'total' ? 'border-t border-gray-600/50 font-semibold text-gray-200' : 'text-gray-400'
+                key === 'total' ? 'border-t border-border-strong/50 font-semibold text-text-primary' : 'text-text-secondary'
               } ${isInfinite ? 'text-red-400' : ''}`}
             >
               <span>{rowLabel}</span>
@@ -179,36 +179,36 @@ function TransitionDetail({ transition }: { transition: TransitionResult }) {
 
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Transition {tc.fromMomentIndex}→{tc.toMomentIndex} Detail
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50">
-        <div className="flex justify-between px-3 py-1 text-xs text-gray-400">
+      <div className="bg-bg-card/50 rounded border border-border-default/50">
+        <div className="flex justify-between px-3 py-1 text-xs text-text-secondary">
           <span>Grid Distance</span>
           <span className="font-mono">{tc.movement.gridDistance.toFixed(2)}</span>
         </div>
-        <div className="flex justify-between px-3 py-1 text-xs text-gray-400">
+        <div className="flex justify-between px-3 py-1 text-xs text-text-secondary">
           <span>Time Delta</span>
           <span className="font-mono">{tc.timeDeltaMs.toFixed(0)}ms</span>
         </div>
-        <div className={`flex justify-between px-3 py-1 text-xs ${speed > 12 ? 'text-red-400' : 'text-gray-400'}`}>
+        <div className={`flex justify-between px-3 py-1 text-xs ${speed > 12 ? 'text-red-400' : 'text-text-secondary'}`}>
           <span>Speed</span>
           <span className="font-mono">{speed.toFixed(1)} units/s {speed > 12 ? '> MAX 12' : ''}</span>
         </div>
-        <div className="flex justify-between px-3 py-1 text-xs text-gray-400">
+        <div className="flex justify-between px-3 py-1 text-xs text-text-secondary">
           <span>Speed Pressure</span>
           <span className="font-mono">{tc.movement.speedPressure.toFixed(3)}</span>
         </div>
-        <div className="flex justify-between px-3 py-1 text-xs text-gray-400">
+        <div className="flex justify-between px-3 py-1 text-xs text-text-secondary">
           <span>Hand Switch</span>
           <span className="font-mono">{tc.movement.handSwitch ? 'yes' : 'no'}</span>
         </div>
-        <div className="flex justify-between px-3 py-1 text-xs text-gray-400">
+        <div className="flex justify-between px-3 py-1 text-xs text-text-secondary">
           <span>Finger Change</span>
           <span className="font-mono">{tc.movement.fingerChange ? 'yes' : 'no'}</span>
         </div>
-        <div className={`flex justify-between px-3 py-1 text-xs border-t border-gray-600/50 ${
-          !isFinite(tc.dimensions.transitionCost) ? 'text-red-400 font-semibold' : 'text-gray-300 font-semibold'
+        <div className={`flex justify-between px-3 py-1 text-xs border-t border-border-strong/50 ${
+          !isFinite(tc.dimensions.transitionCost) ? 'text-red-400 font-semibold' : 'text-text-secondary font-semibold'
         }`}>
           <span>Transition Cost</span>
           <span className="font-mono">
@@ -234,10 +234,10 @@ function TransitionSummaryTable({ transitions }: { transitions: TransitionResult
 
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         All Transitions
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50 max-h-40 overflow-y-auto">
+      <div className="bg-bg-card/50 rounded border border-border-default/50 max-h-40 overflow-y-auto">
         {transitions.map(tr => {
           const tc = tr.costBreakdown;
           const timeDeltaSec = tc.timeDeltaMs / 1000;
@@ -245,10 +245,10 @@ function TransitionSummaryTable({ transitions }: { transitions: TransitionResult
           return (
             <div
               key={tr.transitionIndex}
-              className={`flex items-center gap-2 px-2.5 py-1 text-[10px] border-b border-gray-700/30 last:border-b-0 ${
+              className={`flex items-center gap-2 px-2.5 py-1 text-pf-micro border-b border-border-default/30 last:border-b-0 ${
                 tr.status === 'violation' ? 'text-red-300 bg-red-500/5'
                 : tr.status === 'degraded' ? 'text-amber-300 bg-amber-500/5'
-                : 'text-gray-400'
+                : 'text-text-secondary'
               }`}
             >
               <span className="font-mono w-10">{tc.fromMomentIndex}→{tc.toMomentIndex}</span>
@@ -275,7 +275,7 @@ function TransitionSummaryTable({ transitions }: { transitions: TransitionResult
 function EvidenceSection({ evidence }: { evidence: TemporalConstraintEvidence[] }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Evidence ({evidence.length})
       </h3>
       <div className="flex flex-col gap-2 max-h-48 overflow-y-auto">
@@ -296,30 +296,30 @@ function EvidenceCard({ evidence }: { evidence: TemporalConstraintEvidence }) {
         : 'bg-amber-500/10 border border-amber-500/20'
     }`}>
       <div className="flex items-center gap-2 mb-1">
-        <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
+        <span className={`text-pf-micro px-1.5 py-0.5 rounded font-mono ${
           isHard ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'
         }`}>
           {evidence.constraintId}
         </span>
-        <span className="text-[10px] text-gray-500 uppercase">
+        <span className="text-pf-micro text-text-tertiary uppercase">
           {evidence.severity}
         </span>
         {evidence.transitionIndex !== undefined && (
-          <span className="text-[10px] text-gray-500">
+          <span className="text-pf-micro text-text-tertiary">
             T{evidence.transitionIndex}→{evidence.transitionIndex + 1}
           </span>
         )}
       </div>
-      <p className="text-xs text-gray-300 leading-relaxed">{evidence.message}</p>
+      <p className="text-xs text-text-secondary leading-relaxed">{evidence.message}</p>
       {(evidence.measuredValue !== undefined || evidence.threshold !== undefined) && (
-        <div className="flex gap-3 mt-1.5 text-[10px] text-gray-500">
+        <div className="flex gap-3 mt-1.5 text-pf-micro text-text-tertiary">
           {evidence.measuredValue !== undefined && (
             <span>measured: <span className={`font-mono ${isHard ? 'text-red-300' : 'text-amber-300'}`}>
               {evidence.measuredValue.toFixed(2)}
             </span></span>
           )}
           {evidence.threshold !== undefined && (
-            <span>limit: <span className="text-gray-400 font-mono">{evidence.threshold.toFixed(2)}</span></span>
+            <span>limit: <span className="text-text-secondary font-mono">{evidence.threshold.toFixed(2)}</span></span>
           )}
         </div>
       )}
@@ -334,7 +334,7 @@ function AssignmentIssuesSection({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Assignment Issues ({issues.length})
       </h3>
       <div className="flex flex-col gap-1.5">
@@ -343,7 +343,7 @@ function AssignmentIssuesSection({
             key={i}
             className="bg-amber-500/10 border border-amber-500/20 rounded px-2.5 py-2 text-xs text-amber-300"
           >
-            <span className="font-mono text-[10px] text-amber-400">[{issue.type}]</span>{' '}
+            <span className="font-mono text-pf-micro text-amber-400">[{issue.type}]</span>{' '}
             {issue.message}
           </div>
         ))}
@@ -357,10 +357,10 @@ function DebugMetrics({ result }: { result: TemporalEvaluationResult }) {
 
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
         Debug / Aggregate Metrics
       </h3>
-      <div className="bg-gray-800/50 rounded border border-gray-700/50 text-[10px] text-gray-500">
+      <div className="bg-bg-card/50 rounded border border-border-default/50 text-pf-micro text-text-tertiary">
         <div className="flex justify-between px-3 py-1">
           <span>Moments</span><span className="font-mono">{agg.momentCount}</span>
         </div>
@@ -385,7 +385,7 @@ function DebugMetrics({ result }: { result: TemporalEvaluationResult }) {
         <div className="flex justify-between px-3 py-1">
           <span>Feasibility</span><span className="font-mono">{result.performanceCost.feasibility.level}</span>
         </div>
-        <div className="px-3 py-1 text-gray-600 border-t border-gray-700/30">
+        <div className="px-3 py-1 text-text-tertiary border-t border-border-default/30">
           {result.performanceCost.feasibility.summary}
         </div>
       </div>

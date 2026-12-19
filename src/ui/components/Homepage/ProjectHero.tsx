@@ -28,12 +28,11 @@ export function ProjectHero({ project, projectState, renaming, onRenameDone, onO
     <section
       data-testid="project-hero"
       data-project-id={project.id}
-      className="relative rounded-xl overflow-hidden border border-[var(--border-subtle)]"
-      style={{ background: 'linear-gradient(135deg, #131316 0%, #1a1a2e 35%, #16213e 70%, #0f0f1a 100%)' }}
+      className="project-feature relative rounded-2xl overflow-hidden border border-[var(--border-subtle)]"
     >
-      <div className="relative flex items-end justify-between gap-8 p-10" style={{ minHeight: 300 }}>
+      <div className="relative flex items-center justify-between gap-8 p-6 md:p-10" style={{ minHeight: 300 }}>
         <div className="min-w-0 space-y-3">
-          <span className="block text-pf-xs font-semibold uppercase tracking-[0.15em] text-accent-primary-soft">
+          <span className="block text-pf-xs font-semibold uppercase tracking-[0.15em] text-[var(--gold)]">
             Last opened
           </span>
           <ProjectName
@@ -52,9 +51,9 @@ export function ProjectHero({ project, projectState, renaming, onRenameDone, onO
               type="button"
               data-testid="project-continue"
               onClick={onOpen}
-              className="px-6 py-2.5 bg-accent-primary hover:bg-accent-hover text-white font-headline font-bold rounded-xl flex items-center gap-2 transition-colors"
+              className="pd-action pd-go"
             >
-              <Play size={16} aria-hidden="true" />
+              <Play fill="currentColor" size={16} aria-hidden="true" />
               Continue
             </button>
             <ProjectMenu projectName={project.name} actions={actions} className="w-10 h-10 border border-[var(--border-default)]" />
@@ -65,7 +64,7 @@ export function ProjectHero({ project, projectState, renaming, onRenameDone, onO
         <div className="flex-shrink-0 glass-panel-blur p-4 rounded-xl hidden lg:block">
           {thumb && projectState ? (
             <>
-              <MiniGridPreview layout={thumb.layout} soundStreams={projectState.soundStreams} size={2.4} highlighted />
+              <MiniGridPreview layout={thumb.layout} soundStreams={projectState.soundStreams} size={1.8} highlighted />
               <div className="mt-3 flex items-center justify-between gap-3">
                 <LayoutBadge badge={thumb.badge} />
                 <span className="text-pf-xs text-[var(--text-secondary)] tabular-nums">{padCount} / 64 pads</span>
